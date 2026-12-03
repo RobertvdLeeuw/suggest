@@ -1,0 +1,1002 @@
+[
+    {
+        "id": "31xZ4eFLtF0oYysuOvqbR0",
+        "name": "The White Sheet",
+        "length_ms": 233973,
+        "isrc": "USZXT1035276",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
+            "name": "The Diary",
+            "release_date": "1994",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "6kYTywTCfycHZcH0WdLyRy",
+        "name": "No Tears",
+        "length_ms": 146280,
+        "isrc": "USZXT1035277",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
+            "name": "The Diary",
+            "release_date": "1994",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "2wMC9z6zA191MTY0CcNcWh",
+        "name": "Chin Check",
+        "length_ms": 263040,
+        "isrc": "USPO19900508",
+        "artists": [
+            {
+                "id": "4EnEZVjo3w1cwcQYePccay",
+                "name": "N.W.A."
+            }
+        ],
+        "album": {
+            "id": "2k4SKTM0a5FVN37VvFbxpr",
+            "name": "Greatest Hits",
+            "release_date": "1996-07-02",
+            "release_date_precision": "day",
+            "total_tracks": 21,
+            "slim": true
+        }
+    },
+    {
+        "id": "3PHGWTMoL4X0j2kSmwa5gw",
+        "name": "When We Ride",
+        "length_ms": 309586,
+        "isrc": "USKO10404420",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "09EwNbGvUyu7BDEYG0cJro",
+        "name": "Can't C Me",
+        "length_ms": 330760,
+        "isrc": "USKO10404416",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "13XHuE00ElL5thSxkaEXxK",
+        "name": "Only God Can Judge Me",
+        "length_ms": 296906,
+        "isrc": "USKO10403622",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "1xIxMz1sNQ4b6svH1GuTtF",
+        "name": "Gimme the Loot - 2005 Remaster",
+        "length_ms": 285946,
+        "isrc": "USBB40580807",
+        "artists": [
+            {
+                "id": "5me0Irg2ANcsgc93uaYrpb",
+                "name": "The Notorious B.I.G."
+            }
+        ],
+        "album": {
+            "id": "2HTbQ0RHwukKVXAlTmCZP2",
+            "name": "Ready to Die (The Remaster)",
+            "release_date": "1994-09-13",
+            "release_date_precision": "day",
+            "total_tracks": 19,
+            "slim": true
+        }
+    },
+    {
+        "id": "2Ih217RCGAmyQR68Nn7Cqo",
+        "name": "You Know How We Do It",
+        "length_ms": 232773,
+        "isrc": "USPO10300102",
+        "artists": [
+            {
+                "id": "3Mcii5XWf6E0lrY3Uky4cA",
+                "name": "Ice Cube"
+            }
+        ],
+        "album": {
+            "id": "7JlCbNWZszAdVKZdtHFQ5p",
+            "name": "Lethal Injection",
+            "release_date": "1993-12-07",
+            "release_date_precision": "day",
+            "total_tracks": 12,
+            "slim": true
+        }
+    },
+    {
+        "id": "56niZ4jjLIhRUxBI3PiCy7",
+        "name": "Jesse James",
+        "length_ms": 253880,
+        "isrc": "USZXT1035278",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
+            "name": "The Diary",
+            "release_date": "1994",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "1ScnID8UnbciNsHmz1DyEh",
+        "name": "G's",
+        "length_ms": 279560,
+        "isrc": "USZXT1035279",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
+            "name": "The Diary",
+            "release_date": "1994",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "6ld0SjdFPdZtoWBxzn0Ytp",
+        "name": "I Seen a Man Die",
+        "length_ms": 272680,
+        "isrc": "USZXT1035280",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
+            "name": "The Diary",
+            "release_date": "1994",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "2Owt9LIdOIY7wG7CuDtdMk",
+        "name": "Untouchable",
+        "length_ms": 253840,
+        "isrc": "USZXT1015317",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "0yEbGVnKvWj4B85rzExJmF",
+            "name": "The Untouchable",
+            "release_date": "1997",
+            "release_date_precision": "year",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "6t4TAxIIsK0vqQRjF9qopK",
+        "name": "For Real",
+        "length_ms": 272466,
+        "isrc": "USZXT1015322",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "0yEbGVnKvWj4B85rzExJmF",
+            "name": "The Untouchable",
+            "release_date": "1997",
+            "release_date_precision": "year",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "5NPv7MhqawQbvqXd0BiJzm",
+        "name": "Smartz",
+        "length_ms": 305400,
+        "isrc": "USZXT1015328",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "0yEbGVnKvWj4B85rzExJmF",
+            "name": "The Untouchable",
+            "release_date": "1997",
+            "release_date_precision": "year",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "3z1XRoI8nqasWmVetlgbiU",
+        "name": "Mr. Scarface",
+        "length_ms": 329666,
+        "isrc": "USVI20200157",
+        "artists": [
+            {
+                "id": "19KwjzvIL92r29IINtlPNP",
+                "name": "Scarface"
+            }
+        ],
+        "album": {
+            "id": "0GpeXsjkK2xLv2xTDEWn45",
+            "name": "Greatest Hits",
+            "release_date": "2002-10-22",
+            "release_date_precision": "day",
+            "total_tracks": 18,
+            "slim": true
+        }
+    },
+    {
+        "id": "4m3gxoAguorjKhon1lclXI",
+        "name": "No Fear",
+        "length_ms": 248640,
+        "isrc": "USPO10600018",
+        "artists": [
+            {
+                "id": "73h5znw4QchoWo2FJXBvp5",
+                "name": "O.G.C."
+            }
+        ],
+        "album": {
+            "id": "3wixh23VQw9BPhGPxvLxrX",
+            "name": "Da Storm",
+            "release_date": "1996-01-01",
+            "release_date_precision": "day",
+            "total_tracks": 15,
+            "slim": true
+        }
+    },
+    {
+        "id": "5hAQqU6fiFmZeEaDDo7soh",
+        "name": "Thun & Kicko (feat. Prodigy)",
+        "length_ms": 236413,
+        "isrc": "CA62E1900190",
+        "artists": [
+            {
+                "id": "4vQLu6vYK0hp8k0fsAzsU8",
+                "name": "Cormega"
+            },
+            {
+                "id": "1GwxXgEc6oxCKQ5wykWXFs",
+                "name": "Prodigy"
+            }
+        ],
+        "album": {
+            "id": "03VuNlMhOxLLehjGzFeOO8",
+            "name": "The Realness",
+            "release_date": "2001-07-24",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "4AQiKwLaTzoF6Ue0Lzoouq",
+        "name": "Fonk",
+        "length_ms": 325688,
+        "isrc": "QMSMM1502690",
+        "artists": [
+            {
+                "id": "04mwHdsbf5QYDOpktMFpSa",
+                "name": "Universal Production Music"
+            }
+        ],
+        "album": {
+            "id": "4VdyfeTbCMutwoB6Fv65ja",
+            "name": "Rap",
+            "release_date": "1998-08-01",
+            "release_date_precision": "day",
+            "total_tracks": 17,
+            "slim": true
+        }
+    },
+    {
+        "id": "7HRC6u16H4aWONVpHIORnw",
+        "name": "Never B Peace - Nitty Remix",
+        "length_ms": 299360,
+        "isrc": "USIR10211775",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            },
+            {
+                "id": "2PLfAUDdt1zaP2rPvJ0L1m",
+                "name": "E.D.I. Mean"
+            },
+            {
+                "id": "6kbCmJmRthByySAmiqXI0c",
+                "name": "Kastro"
+            }
+        ],
+        "album": {
+            "id": "5tue3HeaFm6XHyYXhI1kww",
+            "name": "Better Dayz",
+            "release_date": "2002-01-01",
+            "release_date_precision": "day",
+            "total_tracks": 26,
+            "slim": true
+        }
+    },
+    {
+        "id": "0B8drtTSp68pZdkmVrG9ZA",
+        "name": "Twinz (Deep Cover 98) (feat. Fat Joe)",
+        "length_ms": 228173,
+        "isrc": "USLR59900121",
+        "artists": [
+            {
+                "id": "2Xu7q46Hf02xOoEIm4E1Qs",
+                "name": "Big Pun"
+            },
+            {
+                "id": "3ScY9CQxNLQei8Umvpx5g6",
+                "name": "Fat Joe"
+            }
+        ],
+        "album": {
+            "id": "3IIHk2ZLXKWuVAjCbQ9g4Y",
+            "name": "Capital Punishment",
+            "release_date": "1998-04-28",
+            "release_date_precision": "day",
+            "total_tracks": 24,
+            "slim": true
+        }
+    },
+    {
+        "id": "0snDRsjNRMJhm7SVja8l6J",
+        "name": "MC's Act Like They Don't Know",
+        "length_ms": 295933,
+        "isrc": "USJI18800016",
+        "artists": [
+            {
+                "id": "2gINJ8xw86xawPyGvx1bla",
+                "name": "KRS-One"
+            }
+        ],
+        "album": {
+            "id": "17C90B1H8gxYa664SSVM9x",
+            "name": "KRS-One",
+            "release_date": "1995-10-10",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "33EvfEwe9JrbEt0PP1lIbt",
+        "name": "Damien",
+        "length_ms": 222160,
+        "isrc": "USRL19800740",
+        "artists": [
+            {
+                "id": "1HwM5zlC5qNWhJtM00yXzG",
+                "name": "DMX"
+            }
+        ],
+        "album": {
+            "id": "2xIhksIizs6gWdRBYdiTLc",
+            "name": "It's Dark And Hell Is Hot",
+            "release_date": "1998-05-01",
+            "release_date_precision": "day",
+            "total_tracks": 19,
+            "slim": true
+        }
+    },
+    {
+        "id": "0Z2J91b2iTGLVTZC4fKgxf",
+        "name": "Hit 'Em Up - Single Version",
+        "length_ms": 312626,
+        "isrc": "USUG10801475",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            },
+            {
+                "id": "2jp3Fk52x0HbymU0lNYbSC",
+                "name": "Outlawz"
+            }
+        ],
+        "album": {
+            "id": "1WBZyULtlANBKed7Zf9cDP",
+            "name": "Greatest Hits",
+            "release_date": "1998-01-01",
+            "release_date_precision": "day",
+            "total_tracks": 25,
+            "slim": true
+        }
+    },
+    {
+        "id": "4OdaKjTaebgdY1BqgK6D39",
+        "name": "Guard Your Grill",
+        "length_ms": 302693,
+        "isrc": "USTB10300157",
+        "artists": [
+            {
+                "id": "4Otx4bRLSfpah5kX8hdgDC",
+                "name": "Naughty By Nature"
+            }
+        ],
+        "album": {
+            "id": "7f2uv1aSmzTMlPXDFiZCra",
+            "name": "Naughty By Nature",
+            "release_date": "1991-09-03",
+            "release_date_precision": "day",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "33ZXjLCpiINn8eQIDYEPTD",
+        "name": "Shook Ones, Pt. II",
+        "length_ms": 325506,
+        "isrc": "USRC19401295",
+        "artists": [
+            {
+                "id": "6O2zJ0tId7g07yzHtX0yap",
+                "name": "Mobb Deep"
+            }
+        ],
+        "album": {
+            "id": "1cCAb1vN8uUsdfEylVmTLs",
+            "name": "The Infamous",
+            "release_date": "1995-04-25",
+            "release_date_precision": "day",
+            "total_tracks": 16,
+            "slim": true
+        }
+    },
+    {
+        "id": "1v5cgIyffYtfEx0swttdoE",
+        "name": "Bring Da Ruckus",
+        "length_ms": 251266,
+        "isrc": "USRC19300126",
+        "artists": [
+            {
+                "id": "34EP7KEpOjXcM2TCat1ISk",
+                "name": "Wu-Tang Clan"
+            }
+        ],
+        "album": {
+            "id": "3tQd5mwBtVyxCoEo4htGAV",
+            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
+            "release_date": "1993-11-09",
+            "release_date_precision": "day",
+            "total_tracks": 15,
+            "slim": true
+        }
+    },
+    {
+        "id": "1dizvxctg9dHEyaYTFufVi",
+        "name": "Gz And Hustlas (feat. Nancy Fletcher)",
+        "length_ms": 275893,
+        "isrc": "USKO10403603",
+        "artists": [
+            {
+                "id": "7hJcb9fa4alzcOq3EaNPoG",
+                "name": "Snoop Dogg"
+            },
+            {
+                "id": "3E2vuvr0IQbReTbXw2MhX8",
+                "name": "Nancy Fletcher"
+            }
+        ],
+        "album": {
+            "id": "7f9KDGqY7X2VLBM5aA66KM",
+            "name": "Doggystyle",
+            "release_date": "1993",
+            "release_date_precision": "year",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "7dJiDDo32YBDppIe3ZwiNP",
+        "name": "No More Pain",
+        "length_ms": 374800,
+        "isrc": "USKO10403611",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "24vNw0Z0srb4zYXwrakw8E",
+        "name": "Wu-Tang Clan Ain't Nuthing ta F' Wit",
+        "length_ms": 216040,
+        "isrc": "USRC19300132",
+        "artists": [
+            {
+                "id": "34EP7KEpOjXcM2TCat1ISk",
+                "name": "Wu-Tang Clan"
+            }
+        ],
+        "album": {
+            "id": "3tQd5mwBtVyxCoEo4htGAV",
+            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
+            "release_date": "1993-11-09",
+            "release_date_precision": "day",
+            "total_tracks": 15,
+            "slim": true
+        }
+    },
+    {
+        "id": "5Ddu4AaN1VaZ1MTg1neCl7",
+        "name": "2 Of Amerikaz Most Wanted",
+        "length_ms": 246533,
+        "isrc": "USKO10403609",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "1Sgj10byiGzPpI2IrXSFEn",
+        "name": "Protect Ya Neck",
+        "length_ms": 291266,
+        "isrc": "USRC19305620",
+        "artists": [
+            {
+                "id": "34EP7KEpOjXcM2TCat1ISk",
+                "name": "Wu-Tang Clan"
+            }
+        ],
+        "album": {
+            "id": "3tQd5mwBtVyxCoEo4htGAV",
+            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
+            "release_date": "1993-11-09",
+            "release_date_precision": "day",
+            "total_tracks": 15,
+            "slim": true
+        }
+    },
+    {
+        "id": "3e2RummiGY9D0ONQCqA3aM",
+        "name": "Year of the Nine",
+        "length_ms": 178800,
+        "isrc": "FR6V82196299",
+        "artists": [
+            {
+                "id": "4om8IRs6litb8VA4mxgMxe",
+                "name": "Brother Arthur"
+            }
+        ],
+        "album": {
+            "id": "3kSzIaRlBfjRFwBy0azokC",
+            "name": "La Cliqua (Double H Production pr\u00e9sente)",
+            "release_date": "1995-10-17",
+            "release_date_precision": "day",
+            "total_tracks": 28,
+            "slim": true
+        }
+    },
+    {
+        "id": "3ChrsWaePaUqfw9erTQjE8",
+        "name": "4 Eyes 2 Heads",
+        "length_ms": 207800,
+        "isrc": "USUM71403972",
+        "artists": [
+            {
+                "id": "33ay6frFAk5xRMXayOWsil",
+                "name": "Twinz"
+            }
+        ],
+        "album": {
+            "id": "15sReRs0i0El4TctenkSo7",
+            "name": "Conversation",
+            "release_date": "1995-08-22",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "2tyF3qLQHDweok9i7r6t7m",
+        "name": "That's When Ya Lost (feat. Pep Love)",
+        "length_ms": 214733,
+        "isrc": "USJI10400403",
+        "artists": [
+            {
+                "id": "5Rzqmz1zAszembFHGZQuAt",
+                "name": "Souls Of Mischief"
+            },
+            {
+                "id": "4onNLSRXS0x0dZaisdMo4E",
+                "name": "Pep Love"
+            }
+        ],
+        "album": {
+            "id": "7aSjaEi3OQ2aZemcJDhMb1",
+            "name": "93 'til Infinity",
+            "release_date": "1993-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "1wCcCCocowxdDF0igFaFgh",
+        "name": "Skandalouz",
+        "length_ms": 248693,
+        "isrc": "USKO10403600",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "4L1aB9H3HGsVstHlOM6Yz6",
+        "name": "Shorty Wanna Be A Thug",
+        "length_ms": 231653,
+        "isrc": "USKO10404417",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "4CzT5ueFBRpbILw34HQYxi",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "1OYjATyA5kqLK3CfYfvg3y",
+        "name": "Duel Of The Iron Mic",
+        "length_ms": 246226,
+        "isrc": "USGF19581312",
+        "artists": [
+            {
+                "id": "6ns6XAOsw4B0nDUIovAOUO",
+                "name": "GZA"
+            },
+            {
+                "id": "0ME1RawvWt3qOJnYnxVqeh",
+                "name": "Masta Killa"
+            },
+            {
+                "id": "0Ljv2YoYC1aaFPbBlKvDwI",
+                "name": "Dreddy Kruger"
+            },
+            {
+                "id": "4OBbOrkD4geIjOLrICN3wO",
+                "name": "Inspectah Deck"
+            },
+            {
+                "id": "50NoVNy9GU1lCrDV8iGpyu",
+                "name": "Ol' Dirty Bastard"
+            }
+        ],
+        "album": {
+            "id": "3k8xoyOXkGgZxUKgpmxz4P",
+            "name": "Liquid Swords",
+            "release_date": "1995-11-07",
+            "release_date_precision": "day",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "5g9lS8deSIxItFBmZRC4vN",
+        "name": "Ambitionz Az A Ridah",
+        "length_ms": 278386,
+        "isrc": "USKO10403591",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            }
+        ],
+        "album": {
+            "id": "78iX7tMceN0FsnmabAtlOC",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "4VQNCzfZ3MdHEwwErNXpBo",
+        "name": "All Eyez On Me (ft. Big Syke)",
+        "length_ms": 307773,
+        "isrc": "USKO10404425",
+        "artists": [
+            {
+                "id": "1ZwdS5xdxEREPySFridCfh",
+                "name": "2Pac"
+            },
+            {
+                "id": "1maL4VUV2xlhckz4MpJSlW",
+                "name": "Big Syke"
+            }
+        ],
+        "album": {
+            "id": "78iX7tMceN0FsnmabAtlOC",
+            "name": "All Eyez On Me",
+            "release_date": "1996-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 27,
+            "slim": true
+        }
+    },
+    {
+        "id": "2DhL7DtMmxmqrCUB2NAlLm",
+        "name": "Tha Shiznit",
+        "length_ms": 280613,
+        "isrc": "USKO10403592",
+        "artists": [
+            {
+                "id": "7hJcb9fa4alzcOq3EaNPoG",
+                "name": "Snoop Dogg"
+            }
+        ],
+        "album": {
+            "id": "5IFOummNcGXY3qCBWRchqP",
+            "name": "Doggystyle",
+            "release_date": "1993-11-23",
+            "release_date_precision": "day",
+            "total_tracks": 13,
+            "slim": true
+        }
+    },
+    {
+        "id": "5PONCrsJnRyMsHBsnUS6I9",
+        "name": "Still",
+        "length_ms": 239973,
+        "isrc": "USZXT1045456",
+        "artists": [
+            {
+                "id": "3f5fB1YUbkUnW7cf7I0R48",
+                "name": "Geto Boys"
+            }
+        ],
+        "album": {
+            "id": "06BLB0YP19RZgiqvYwho9A",
+            "name": "The Resurrection",
+            "release_date": "1996-04-02",
+            "release_date_precision": "day",
+            "total_tracks": 15,
+            "slim": true
+        }
+    },
+    {
+        "id": "0NxTDkes19DzkFCo3ZHTGU",
+        "name": "I Against I",
+        "length_ms": 343600,
+        "isrc": "GBAAA0200130",
+        "artists": [
+            {
+                "id": "6FXMGgJwohJLUSr5nVlf9X",
+                "name": "Massive Attack"
+            },
+            {
+                "id": "0Mz5XE0kb1GBnbLQm2VbcO",
+                "name": "Mos Def"
+            }
+        ],
+        "album": {
+            "id": "7zStFFchvz5mF2ScwL9Hyi",
+            "name": "I Against I",
+            "release_date": "2002-03-19",
+            "release_date_precision": "day",
+            "total_tracks": 2,
+            "slim": true
+        }
+    },
+    {
+        "id": "1DWJoMbCdpRzkY56hFfj69",
+        "name": "Morals",
+        "length_ms": 213840,
+        "isrc": "USZXT0810148",
+        "artists": [
+            {
+                "id": "5A9hqRsPjYVEmUrnyghqmI",
+                "name": "The UMC's"
+            }
+        ],
+        "album": {
+            "id": "5MCWPdH6xrpQdYQcMz6yVV",
+            "name": "Fruits Of Nature",
+            "release_date": "1991-02-22",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "2H3Ee8gYFvCZ2ivuOl5wwI",
+        "name": "Make Your Mind Up",
+        "length_ms": 230813,
+        "isrc": "USJI10400411",
+        "artists": [
+            {
+                "id": "5Rzqmz1zAszembFHGZQuAt",
+                "name": "Souls Of Mischief"
+            }
+        ],
+        "album": {
+            "id": "7aSjaEi3OQ2aZemcJDhMb1",
+            "name": "93 'til Infinity",
+            "release_date": "1993-02-13",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "68Gq98kLd7DwjYIBssNRkE",
+        "name": "Dirty D's Theme (Hoe Or Die)",
+        "length_ms": 287826,
+        "isrc": "USJI10300854",
+        "artists": [
+            {
+                "id": "5Rzqmz1zAszembFHGZQuAt",
+                "name": "Souls Of Mischief"
+            }
+        ],
+        "album": {
+            "id": "07OOJTZGJ0D5C61tEXjqIC",
+            "name": "No Man's Land",
+            "release_date": "1995-09-28",
+            "release_date_precision": "day",
+            "total_tracks": 16,
+            "slim": true
+        }
+    },
+    {
+        "id": "7A78dicsG3o2drpJLWbT6f",
+        "name": "I Ain't Goin' Out Like That",
+        "length_ms": 267933,
+        "isrc": "USSM19303132",
+        "artists": [
+            {
+                "id": "4P0dddbxPil35MNN9G2MEX",
+                "name": "Cypress Hill"
+            }
+        ],
+        "album": {
+            "id": "02lktkm4J7K7N8T63Gm7KX",
+            "name": "Black Sunday",
+            "release_date": "1993-07-20",
+            "release_date_precision": "day",
+            "total_tracks": 14,
+            "slim": true
+        }
+    },
+    {
+        "id": "0T2AYQdV9KRC8y8FC1jKq4",
+        "name": "Eye for a Eye (Your Beef Is Mines) (feat. Nas & Raekwon)",
+        "length_ms": 288306,
+        "isrc": "USRC19501712",
+        "artists": [
+            {
+                "id": "6O2zJ0tId7g07yzHtX0yap",
+                "name": "Mobb Deep"
+            },
+            {
+                "id": "20qISvAhX20dpIbOOzGK3q",
+                "name": "Nas"
+            },
+            {
+                "id": "2yQf6b8hxahZaT5dHlWaB1",
+                "name": "Raekwon"
+            }
+        ],
+        "album": {
+            "id": "1cCAb1vN8uUsdfEylVmTLs",
+            "name": "The Infamous",
+            "release_date": "1995-04-25",
+            "release_date_precision": "day",
+            "total_tracks": 16,
+            "slim": true
+        }
+    }
+]

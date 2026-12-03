@@ -28,7 +28,14 @@
   };
 
   outputs =
-    { self, nixpkgs, uv2nix, pyproject-nix, pyproject-build-systems, ... }:
+    {
+      self,
+      nixpkgs,
+      uv2nix,
+      pyproject-nix,
+      pyproject-build-systems,
+      ...
+    }:
     let
       inherit (nixpkgs) lib;
 
@@ -62,37 +69,42 @@
         });
 
         jukemirlib = prev.jukemirlib.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
         fire = prev.fire.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
         jukebox = prev.jukebox.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
         wget = prev.wget.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
         psycopg2 = prev.psycopg2.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
         jaconv = prev.jaconv.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
         });
 
         hatchling = prev.hatchling.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
-            ++ final.resolveBuildSystem { setuptools = [ ]; wheel = [ ]; };
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ])
+            ++ final.resolveBuildSystem {
+              setuptools = [ ];
+              wheel = [ ];
+            };
         });
 
         hatch-vcs = prev.hatch-vcs.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ])
             ++ final.resolveBuildSystem {
               hatchling = [ ];
               hatch-vcs = [ ];
@@ -101,22 +113,36 @@
         });
 
         spotdl-lean = prev.spotdl-lean.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ])
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ])
             ++ final.resolveBuildSystem {
               poetry = [ ];
               setuptools = [ ];
               wheel = [ ];
             };
         });
+
+        async-spotify = prev.async-spotify.overrideAttrs (old: {
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
+        });
+
+        musicbrainzpy = prev.musicbrainzpy.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { hatchling = [ ]; };
+        });
       };
 
-      pythonSet = (pkgs.callPackage pyproject-nix.build.packages {
-        inherit python;
-      }).overrideScope (lib.composeManyExtensions [
-        pyproject-build-systems.overlays.default
-        overlay
-        pyprojectOverrides
-      ]);
+      pythonSet =
+        (pkgs.callPackage pyproject-nix.build.packages {
+          inherit python;
+        }).overrideScope
+          (
+            lib.composeManyExtensions [
+              pyproject-build-systems.overlays.default
+              overlay
+              pyprojectOverrides
+            ]
+          );
 
       rocmLibPath = lib.makeLibraryPath [
         pkgs.rocmPackages.clr
@@ -138,6 +164,7 @@
         packages = [
           python
           pkgs.uv
+          # pkgs.git
 
           pkgs.spotdl
           pkgs.libsndfile
@@ -159,24 +186,27 @@
         };
 
         # Only expose packages declared in this shell, no global PYTHONPATH leakage.
-        shellHook = "unset PYTHONPATH";
+        shellHook = /* sh */ ''
+          unset PYTHONPATH
+        '';
       };
     in
     {
-      packages.${system}.default =
-        pythonSet.mkVirtualEnv "suggest-env" workspace.deps.default;
+      packages.${system}.default = pythonSet.mkVirtualEnv "suggest-env" workspace.deps.default;
 
       devShells.${system} = {
         # Direct pip access, nixpkgs' Python instead of the uv2nix venv.
         # For anything uv2nix can't build cleanly yet - ROCM/tensorflow spikes etc.
         impure = pkgs.mkShell {
           inherit (commonShell) packages shellHook;
-          env = commonShell.env // {
-            UV_PYTHON = python.interpreter;
-          } // lib.optionalAttrs pkgs.stdenv.isLinux {
-            LD_LIBRARY_PATH =
-              "${rocmLibPath}:${lib.makeLibraryPath pkgs.pythonManylinuxPackages.manylinux1}";
-          };
+          env =
+            commonShell.env
+            // {
+              UV_PYTHON = python.interpreter;
+            }
+            // lib.optionalAttrs pkgs.stdenv.isLinux {
+              LD_LIBRARY_PATH = "${rocmLibPath}:${lib.makeLibraryPath pkgs.pythonManylinuxPackages.manylinux1}";
+            };
         };
 
         # Editable install of the workspace itself, built purely through Nix -
@@ -204,15 +234,13 @@
 
                     # Hatchling needs `editables` explicitly declared for editable
                     # builds under Nix (implicit under normal pip/PEP 660 flows).
-                    nativeBuildInputs = old.nativeBuildInputs
-                      ++ final.resolveBuildSystem { editables = [ ]; };
+                    nativeBuildInputs = old.nativeBuildInputs ++ final.resolveBuildSystem { editables = [ ]; };
                   });
                 })
               ]
             );
 
-            virtualenv =
-              editablePythonSet.mkVirtualEnv "suggest-dev-env" workspace.deps.all;
+            virtualenv = editablePythonSet.mkVirtualEnv "suggest-dev-env" workspace.deps.all;
           in
           pkgs.mkShell {
             inherit (commonShell) packages;
@@ -222,10 +250,11 @@
               LD_LIBRARY_PATH = "${rocmLibPath}";
             };
 
-            shellHook = commonShell.shellHook + ''
+            shellHook = commonShell.shellHook + /* sh */ ''
               export REPO_ROOT=$(git rev-parse --show-toplevel)
               export PATH="${virtualenv}/bin:$PATH"
-              export PYTHONPATH="$REPO_ROOT"
+              export PYTHONPATH="src"
+              ln -sfn ${virtualenv} "$REPO_ROOT/.venv"
             '';
           };
       };

@@ -1,28 +1,34 @@
-import spotipy
-from spotipy.oauth2 import SpotifyOAuth
-import os
+import asyncio
 
-from dotenv import load_dotenv
-load_dotenv()
+from async_spotify import SpotifyApiClient
+from async_spotify.authentification import SpotifyAuthorisationToken
+from async_spotify.authentification.authorization_flows import AuthorizationCodeFlow
 
-# Your Spotify app credentials
-CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
-CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
-REDIRECT_URI = "http://127.0.0.1:8888/callback"
-SCOPES = ['user-library-read',
-          'playlist-read-private',
-          'playlist-read-collaborative',
-          'user-read-currently-playing',
-          'user-read-playback-state']
+from .utils import get_secret
 
-sp_oauth = SpotifyOAuth(
-    client_id=CLIENT_ID,
-    client_secret=CLIENT_SECRET,
-    redirect_uri=REDIRECT_URI,
-    scope=SCOPES
+auth_flow = AuthorizationCodeFlow(
+    application_id=get_secret("spotify/client/id"),
+    application_secret=get_secret("spotify/client/secret"),
+    scopes=[
+        "user-library-read",
+        "playlist-read-private",
+        "playlist-read-collaborative",
+        "user-read-currently-playing",
+        "user-read-playback-state",
+    ],
+    redirect_url="http://127.0.0.1:8888/callback",
 )
 
-# This will open your browser for authentication
-token_info = sp_oauth.get_access_token()
-print(f"Refresh Token: {token_info['refresh_token']}")
-print(f"Access Token: {token_info['access_token']}")
+
+async def main():
+    api_client = SpotifyApiClient(auth_flow)
+    print(api_client.build_authorization_url(show_dialog=True))
+    code = input("Code: ")
+
+    auth_token: SpotifyAuthorisationToken = await api_client.get_auth_token_with_code(code)
+
+    print("Access:", auth_token.access_token)
+    print("Refresh:", auth_token.refresh_token)
+
+
+asyncio.run(main())

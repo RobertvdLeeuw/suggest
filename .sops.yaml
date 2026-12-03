@@ -1,0 +1,12 @@
+---
+
+keys:
+  - &desktop age1l9fx0p6m66ryfgpyj7v60csnxpxtq979vvxawunapr3jjufh89vsy4jdgp
+  - &laptop age1waxt6wgym0fup0ra3cx2rynjjjag2kccgwshanl5nfywg83cryjspfgcpx
+
+creation_rules:
+  - path_regex: secrets\.yaml$
+    key_groups:
+      - age:
+          - *desktop
+          - *laptop

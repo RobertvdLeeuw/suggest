@@ -1,20 +1,28 @@
+from enum import Enum
+
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import JSON, Boolean, CheckConstraint, Column, DateTime
+from sqlalchemy import Enum as SQLEnum
 from sqlalchemy import (
-    Column, Integer, String, Numeric, ForeignKey, DateTime, Boolean,
-    Enum as SQLEnum, Float, Time, JSON, Index,
-    CheckConstraint, UniqueConstraint, ForeignKeyConstraint
+    Float,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    Numeric,
+    String,
+    Time,
+    UniqueConstraint,
 )
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
-from pgvector.sqlalchemy import Vector
-
-from enum import Enum
-
 
 class MetadataType(Enum):
     tag = "tag"
     genre = "genre"
+
 
 class StartEndReason(Enum):
     selected = "selected"
@@ -23,10 +31,12 @@ class StartEndReason(Enum):
     restarted = "restarted"
     unknown = "unknown"
 
+
 Base = declarative_base()
 
+
 class Song(Base):
-    __tablename__ = 'songs'
+    __tablename__ = "songs"
 
     song_id = Column(Integer, primary_key=True, autoincrement=True)
     spotify_id = Column(String(255), unique=True, nullable=False)
@@ -39,19 +49,28 @@ class Song(Base):
     suggested_songs = relationship("Suggested", back_populates="song", cascade="all, delete-orphan")
 
     # Embeddings relationships
-    jukemir_embeddings = relationship("EmbeddingJukeMIR", back_populates="song", cascade="all, delete-orphan")
-    jukemir_pca_embeddings = relationship("EmbeddingJukeMIRPCA250", back_populates="song", cascade="all, delete-orphan")
-    auditus_embeddings = relationship("EmbeddingAuditus", back_populates="song", cascade="all, delete-orphan")
-    auditus_pca_embeddings = relationship("EmbeddingAuditusPCA250", back_populates="song", cascade="all, delete-orphan")
-
-    __table_args__ = (
-        Index('idx_songs_spotify_id', 'spotify_id'),
-        Index('idx_songs_name', 'song_name'),
-        Index('idx_songs_created_at', 'created_at'),
+    jukemir_embeddings = relationship(
+        "EmbeddingJukeMIR", back_populates="song", cascade="all, delete-orphan"
+    )
+    jukemir_pca_embeddings = relationship(
+        "EmbeddingJukeMIRPCA250", back_populates="song", cascade="all, delete-orphan"
+    )
+    auditus_embeddings = relationship(
+        "EmbeddingAuditus", back_populates="song", cascade="all, delete-orphan"
+    )
+    auditus_pca_embeddings = relationship(
+        "EmbeddingAuditusPCA250", back_populates="song", cascade="all, delete-orphan"
     )
 
+    __table_args__ = (
+        Index("idx_songs_spotify_id", "spotify_id"),
+        Index("idx_songs_name", "song_name"),
+        Index("idx_songs_created_at", "created_at"),
+    )
+
+
 class Artist(Base):
-    __tablename__ = 'artists'
+    __tablename__ = "artists"
 
     artist_id = Column(Integer, primary_key=True, autoincrement=True)
     spotify_id = Column(String(255), unique=True, nullable=False)
@@ -60,448 +79,84 @@ class Artist(Base):
     similar_queued = Column(Boolean, default=False)
 
     songs = relationship("Song", secondary="song_artist", back_populates="artists")
-    extra_data = relationship("ArtistMetadata", back_populates="artist", cascade="all, delete-orphan")
+    extra_data = relationship(
+        "ArtistMetadata", back_populates="artist", cascade="all, delete-orphan"
+    )
 
     __table_args__ = (
-        Index('idx_artists_spotify_id', 'spotify_id'),
-        Index('idx_artists_name', 'artist_name'),
-        Index('idx_artists_queued_status', 'entirely_queued', 'similar_queued'),
+        Index("idx_artists_spotify_id", "spotify_id"),
+        Index("idx_artists_name", "artist_name"),
+        Index("idx_artists_queued_status", "entirely_queued", "similar_queued"),
     )
+
 
 class SongArtist(Base):
-    __tablename__ = 'song_artist'
+    __tablename__ = "song_artist"
 
-    song_id = Column(Integer, ForeignKey('songs.song_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-    artist_id = Column(Integer, ForeignKey('artists.artist_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-
-    __table_args__ = (
-        Index('idx_song_artist_song_id', 'song_id'),
-        Index('idx_song_artist_artist_id', 'artist_id'),
+    song_id = Column(
+        Integer,
+        ForeignKey("songs.song_id", onupdate="CASCADE", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    artist_id = Column(
+        Integer,
+        ForeignKey("artists.artist_id", onupdate="CASCADE", ondelete="CASCADE"),
+        primary_key=True,
     )
 
+    __table_args__ = (
+        Index("idx_song_artist_song_id", "song_id"),
+        Index("idx_song_artist_artist_id", "artist_id"),
+    )
+
+
 class ArtistMetadata(Base):
-    __tablename__ = 'artist_metadata'
+    __tablename__ = "artist_metadata"
 
     metadata_id = Column(Integer, primary_key=True, autoincrement=True)
-    artist_id = Column(Integer, ForeignKey('artists.artist_id'), nullable=False)
+    artist_id = Column(Integer, ForeignKey("artists.artist_id"), nullable=False)
     type = Column(SQLEnum(MetadataType), default=MetadataType.genre)
     value = Column(String(255), nullable=False)
     source = Column(String(100), nullable=False)
-    parent_id = Column(Integer, ForeignKey('artist_metadata.metadata_id'))
-    
+    parent_id = Column(Integer, ForeignKey("artist_metadata.metadata_id"))
+
     artist = relationship("Artist", back_populates="extra_data")
-    
+
     parent = relationship("ArtistMetadata", remote_side=[metadata_id], back_populates="children")
     children = relationship("ArtistMetadata", back_populates="parent")
 
     __table_args__ = (
-        Index('idx_artist_metadata_artist_id', 'artist_id'),
-        Index('idx_artist_metadata_type', 'type'),
-        Index('idx_artist_metadata_value', 'value'),
-        Index('idx_artist_metadata_source', 'source'),
-        Index('idx_artist_metadata_parent_id', 'parent_id'),
-
+        Index("idx_artist_metadata_artist_id", "artist_id"),
+        Index("idx_artist_metadata_type", "type"),
+        Index("idx_artist_metadata_value", "value"),
+        Index("idx_artist_metadata_source", "source"),
+        Index("idx_artist_metadata_parent_id", "parent_id"),
         # Prevent duplicate metadata for same artist
-        UniqueConstraint('artist_id', 'type', 'value', 'source', name='uq_artist_metadata'),
+        UniqueConstraint("artist_id", "type", "value", "source", name="uq_artist_metadata"),
     )
+
+
 class SongMetadata(Base):
-    __tablename__ = 'song_metadata'
+    __tablename__ = "song_metadata"
 
     metadata_id = Column(Integer, primary_key=True, autoincrement=True)
-    song_id = Column(Integer, ForeignKey('songs.song_id'), nullable=False)
+    song_id = Column(Integer, ForeignKey("songs.song_id"), nullable=False)
     type = Column(SQLEnum(MetadataType), default=MetadataType.genre)
     value = Column(String(255), nullable=False)
     source = Column(String(100), nullable=False)
-    parent_id = Column(Integer, ForeignKey('song_metadata.metadata_id'))
-    
+    parent_id = Column(Integer, ForeignKey("song_metadata.metadata_id"))
+
     song = relationship("Song", back_populates="extra_data")
-    
+
     parent = relationship("SongMetadata", remote_side=[metadata_id], back_populates="children")
     children = relationship("SongMetadata", back_populates="parent")
 
     __table_args__ = (
-        Index('idx_song_metadata_song_id', 'song_id'),
-        Index('idx_song_metadata_type', 'type'),
-        Index('idx_song_metadata_value', 'value'),
-        Index('idx_song_metadata_source', 'source'),
-        Index('idx_song_metadata_parent_id', 'parent_id'),
+        Index("idx_song_metadata_song_id", "song_id"),
+        Index("idx_song_metadata_type", "type"),
+        Index("idx_song_metadata_value", "value"),
+        Index("idx_song_metadata_source", "source"),
+        Index("idx_song_metadata_parent_id", "parent_id"),
         # Prevent duplicate metadata for same song
-        UniqueConstraint('song_id', 'type', 'value', 'source', name='uq_song_metadata'),
-    )
-
-
-class PendingArtistMetadata(Base):
-    """One row per (artist, source) currently unavailable - resolution.py's
-    resolve_artist reported that source as UNAVAILABLE (errored, not a confident
-    'no match'). services.retry_pending_metadata sweeps this table on a schedule
-    and clears rows for sources that succeed on retry. Composite PK doubles as the
-    dedup key for get_or_create_many, and also means re-marking an already-pending
-    source is a no-op (ON CONFLICT DO NOTHING) rather than refreshing created_at -
-    intentional, so a source that keeps failing gets retried every sweep, not
-    pushed back further each time."""
-    __tablename__ = 'pending_artist_metadata'
-
-    artist_id = Column(Integer, ForeignKey('artists.artist_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-    source = Column(String(100), primary_key=True)
-    created_at = Column(DateTime, default=func.now())
-
-    artist = relationship("Artist")
-
-    __table_args__ = (
-        Index('idx_pending_artist_metadata_created_at', 'created_at'),
-    )
-
-class PendingSongMetadata(Base):
-    """Same as PendingArtistMetadata, for songs."""
-    __tablename__ = 'pending_song_metadata'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-    source = Column(String(100), primary_key=True)
-    created_at = Column(DateTime, default=func.now())
-
-    song = relationship("Song")
-
-    __table_args__ = (
-        Index('idx_pending_song_metadata_created_at', 'created_at'),
-    )
-
-
-class User(Base):
-    __tablename__ = 'users'
-
-    user_id = Column(Integer, primary_key=True, autoincrement=True)
-    spotify_id = Column(String(128), unique=True)
-    username = Column(String(255))
-
-    trajectories = relationship("Trajectory", back_populates="user", cascade="all, delete-orphan")
-
-    listens = relationship("Listen", back_populates="user", cascade="all, delete-orphan")
-    suggested_songs = relationship("Suggested", back_populates="user", cascade="all, delete-orphan")
-
-    __table_args__ = (
-        Index('idx_users_spotify_id', 'spotify_id'),
-        Index('idx_users_username', 'username'),
-    )
-
-class Listen(Base):
-    __tablename__ = "listens"
-
-    listen_id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column(Integer, 
-                     ForeignKey('users.user_id', 
-                                onupdate='CASCADE', 
-                                ondelete='CASCADE'), 
-                     nullable=False)
-    song_id = Column(Integer, 
-                     ForeignKey('songs.song_id', 
-                                onupdate='CASCADE', 
-                                ondelete='CASCADE'), 
-                     nullable=False)
-    
-    listened_at = Column(DateTime, default=func.now())
-    ms_played = Column(Integer, nullable=False)
-    reason_start = Column(SQLEnum(StartEndReason), 
-                          default=StartEndReason.unknown, 
-                          nullable=False)
-    reason_end = Column(SQLEnum(StartEndReason), 
-                        default=StartEndReason.unknown, 
-                        nullable=False)
-    from_history = Column(Boolean, default=False)
-
-    user = relationship("User", back_populates="listens")
-    song = relationship("Song", back_populates="listens")
-    chunks = relationship("ListenChunk", back_populates="listen", cascade="all, delete-orphan")
-
-    __table_args__ = (
-        # Prevent duplicate listens
-        UniqueConstraint('user_id', 'song_id', 'listened_at', name='uq_listen'),
-        # Performance indexes
-        Index('idx_listens_user_id', 'user_id'),
-        Index('idx_listens_song_id', 'song_id'),
-        Index('idx_listens_listened_at', 'listened_at'),
-        Index('idx_listens_user_listened_at', 'user_id', 'listened_at'),
-        Index('idx_listens_from_history', 'from_history'),
-        Index('idx_listens_reason_start', 'reason_start'),
-        Index('idx_listens_reason_end', 'reason_end'),
-        # Data validation
-        CheckConstraint('ms_played >= 0', name='chk_listens_ms_played_positive'),
-    )
-
-class ListenChunk(Base):
-    __tablename__ = 'listen_chunks'
-
-    chunk_id = Column(Integer, primary_key=True, autoincrement=True)
-    listen_id = Column(Integer, ForeignKey('listens.listen_id'), nullable=False)
-    from_ms = Column(Integer, nullable=False)
-    to_ms = Column(Integer, nullable=False)
-    
-    listen = relationship("Listen", back_populates="chunks")
-
-    __table_args__ = (
-        Index('idx_listen_chunks_listen_id', 'listen_id'),
-        Index('idx_listen_chunks_time_range', 'from_ms', 'to_ms'),
-        # Validation constraints
-        CheckConstraint('from_ms >= 0', name='chk_chunks_from_ms_positive'),
-        CheckConstraint('to_ms > from_ms', name='chk_chunks_to_greater_than_from'),
-        CheckConstraint('to_ms >= 0', name='chk_chunks_to_ms_positive'),
-        # Prevent overlapping chunks for same listen
-        UniqueConstraint('listen_id', 'from_ms', 'to_ms', name='uq_listen_chunk_range'),
-    )
-
-class Suggested(Base):
-    __tablename__ = 'suggested'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id'), primary_key=True)
-    user_id = Column(Integer, ForeignKey('users.user_id'), primary_key=True)
-
-    suggested_by = Column(Integer, ForeignKey('funnels.funnel_id'), nullable=False)
-
-    song = relationship("Song", back_populates="suggested_songs")
-    user = relationship("User", back_populates="suggested_songs")
-    funnel = relationship("Funnel", back_populates="suggested_songs")
-
-    __table_args__ = (
-        Index('idx_suggested_user_id', 'user_id'),
-        Index('idx_suggested_song_id', 'song_id'),
-        # Index('idx_suggested_score', 'score'),
-        # Index('idx_suggested_predicted', 'predicted'),
-        Index('idx_suggested_by', 'suggested_by'),
-        # Index('idx_suggested_user_score', 'user_id', 'score'),
-        # Validation constraints
-        # CheckConstraint('score >= 0 AND score <= 1', name='chk_suggested_score_range'),
-        # CheckConstraint('predicted >= 0 AND predicted <= 1', name='chk_suggested_predicted_range'),
-    )
-
-class Model(Base):
-    __tablename__ = 'models'
-
-    model_id = Column(String(255), primary_key=True)
-    model_name = Column(String(100), unique=True)
-    param_schema = Column(JSON)
-    hyperparam_schema = Column(JSON)
-
-    # trajectories = relationship("Trajectory", back_populates="model")
-
-    metrics = relationship("Metric", secondary="model_metric", back_populates="models")
-    model_instances = relationship("ModelInstance", back_populates="model")
-
-    __table_args__ = (
-        Index('idx_models_name', 'model_name'),
-        # UniqueConstraint('model_name', name='uq_model_name'),
-    )
-
-class ModelMetric(Base):
-    __tablename__ = 'model_metric'
-
-    model_id = Column(String(255), ForeignKey('models.model_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-    metric_id = Column(String(255), ForeignKey('metrics.metric_id', onupdate='CASCADE', ondelete='CASCADE'), primary_key=True)
-
-    __table_args__ = (
-        Index('idx_model_metric_model_id', 'model_id'),
-        Index('idx_model_metric_metric_id', 'metric_id'),
-    )
-
-class Metric(Base):
-    __tablename__ = 'metrics'
-
-    metric_id = Column(String(255), primary_key=True)
-    name = Column(String(255), nullable=False)
-    type = Column(String(255)) 
-    parent_id = Column(String(255), ForeignKey('metrics.metric_id'))
-
-    metric_schema = Column(JSON, nullable=False)
-
-    performances = relationship("Performance", back_populates="metric")
-    models = relationship("Model", secondary="model_metric", back_populates="metrics")
-
-    parent = relationship("Metric", remote_side=[metric_id], back_populates="children")
-    children = relationship("Metric", back_populates="parent")
-
-    __table_args__ = (
-        Index('idx_metrics_name', 'name'),
-        Index('idx_metrics_type', 'type'),
-        Index('idx_metrics_parent_id', 'parent_id'),
-        UniqueConstraint('name', 'type', name='uq_metric_name_type'),
-    )
-
-class Performance(Base):
-    __tablename__ = 'performances'
-
-    metric_id = Column(String(255), ForeignKey('metrics.metric_id'), primary_key=True)
-    trajectory_id = Column(Integer, ForeignKey('trajectories.trajectory_id'), primary_key=True)
-    model_id = Column(String(255), ForeignKey('models.model_id'), primary_key=True)
-    timestep = Column(Integer, primary_key=True)
-
-    local_timestep = Column(Integer)  # Nullable for stuff like NNs.
-    data = Column(JSON, nullable=False)
-
-    metric = relationship("Metric", back_populates="performances")
-    trajectory = relationship("Trajectory", back_populates="performances")
-
-    __table_args__ = (
-        Index('idx_model_performance_metric_id', 'metric_id'),
-        Index('idx_model_performance_trajectory_id', 'trajectory_id'),
-        Index('idx_model_performance_timestep', 'timestep'),
-        Index('idx_model_performance_trajectory_timestep', 'trajectory_id', 'timestep'),
-        # Validation constraints
-        CheckConstraint('timestep >= 0', name='chk_performance_timestep_positive'),
-    )
-
-class Funnel(Base):
-    __tablename__ = 'funnels'
-
-    funnel_id = Column(Integer, primary_key=True, autoincrement=True)
-    funnel_name = Column(String(255), nullable=False, unique=True)
-
-    models = relationship("FunnelModel", back_populates="funnel")
-    suggested_songs = relationship("Suggested", back_populates="funnel")
-
-    __table_args__ = (
-        Index('idx_funnel_name', 'funnel_name'),
-        # UniqueConstraint('funnel_name', name='uq_funnel_name'),
-    )
-
-class FunnelModel(Base):
-    __tablename__ = 'funnel_models'
-
-    funnel_id = Column(Integer, ForeignKey('funnels.funnel_id'), primary_key=True)
-    model_id = Column(String(255), ForeignKey('models.model_id'), primary_key=True)
-    position = Column(Integer, nullable=False)
-
-    funnel = relationship("Funnel", back_populates="models")
-    model = relationship("Model")
-
-    __table_args__ = (
-        Index('idx_funnel_model_funnel_id', 'funnel_id'),
-        Index('idx_funnel_model_model_id', 'model_id'),
-        Index('idx_funnel_model_position', 'position'),
-        # Ensure unique positions within each funnel
-        UniqueConstraint('funnel_id', 'position', name='uq_funnel_position'),
-        # Validation constraints
-        CheckConstraint('position >= 0', name='chk_funnel_model_position_positive'),
-    )
-
-class Trajectory(Base):
-    __tablename__ = 'trajectories'
-
-    trajectory_id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column(Integer, ForeignKey('users.user_id'))
-    funnel_id = Column(Integer, ForeignKey('funnels.funnel_id'))
-
-    started = Column(DateTime, nullable=False)
-    ended = Column(DateTime)
-    timesteps = Column(Integer, nullable=False)
-    on_history = Column(Boolean, nullable=False)
-
-    # models = list of models from funnel-model somehow?
-    user = relationship("User", back_populates="trajectories")
-    performances = relationship("Performance", back_populates="trajectory")
-    model_instances = relationship("ModelInstance", back_populates="trajectory")
-
-    __table_args__ = (
-        Index('idx_trajectory_funnel_id', 'funnel_id'),
-        Index('idx_trajectory_started', 'started'),
-        Index('idx_trajectory_ended', 'ended'),
-        Index('idx_trajectory_on_history', 'on_history'),
-        # Validation constraints
-        CheckConstraint('timesteps > 0', name='chk_trajectory_timesteps_positive'),
-        CheckConstraint('ended IS NULL OR ended >= started', name='chk_trajectory_end_after_start'),
-    )
-
-class ModelInstance(Base):
-    __tablename__ = 'model_instances'
-
-    model_id = Column(String(255), ForeignKey('models.model_id'), primary_key=True)
-    trajectory_id = Column(Integer, ForeignKey('trajectories.trajectory_id'), primary_key=True)
-
-    params = Column(JSON, nullable=False)  # blob in schema, using JSON for SQLAlchemy
-    hyperparams = Column(JSON, nullable=False)
-    
-    model = relationship("Model")
-    trajectory = relationship("Trajectory", back_populates="model_instances")
-
-    __table_args__ = (
-        Index('idx_model_instances_model_id', 'model_id'),
-        Index('idx_model_instances_trajectory_id', 'trajectory_id'),
-    )
-
-
-class QueueJukeMIR(Base):
-    __tablename__ = 'queue_jukemir'
-
-    spotify_id = Column(String(512), unique=True, nullable=False, primary_key=True)
-    created_at = Column(DateTime, default=func.now())
-
-    __table_args__ = (
-        Index('idx_queue_jukemir_created_at', 'created_at'),
-    )
-
-class QueueAuditus(Base):
-    __tablename__ = 'queue_auditus'
-
-    spotify_id = Column(String(512), unique=True, nullable=False, primary_key=True)
-    created_at = Column(DateTime, default=func.now())
-    
-    __table_args__ = (
-        Index('idx_queue_auditus_created_at', 'created_at'),
-    )
-    
-class EmbeddingJukeMIR(Base):
-    __tablename__ = 'embeddings_jukemir'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id'), primary_key=True)
-    chunk_id = Column(Integer, nullable=False, primary_key=True)
-    embedding = Column(Vector(4800), nullable=False)
-
-    song = relationship("Song", back_populates="jukemir_embeddings")
-
-    __table_args__ = (
-        Index('idx_embeddings_jukemir_song_id', 'song_id'),
-        Index('idx_embeddings_jukemir_chunk_id', 'chunk_id'),
-        CheckConstraint('chunk_id >= 0', name='chk_jukemir_chunk_id_positive'),
-    )
-
-class EmbeddingJukeMIRPCA250(Base):
-    __tablename__ = 'embeddings_jukemir_pca_250'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id'), primary_key=True)
-    chunk_id = Column(Integer, nullable=False, primary_key=True)
-    embedding = Column(Vector(250), nullable=False)
-
-    song = relationship("Song", back_populates="jukemir_pca_embeddings")
-
-    __table_args__ = (
-        Index('idx_embeddings_jukemir_pca_song_id', 'song_id'),
-        Index('idx_embeddings_jukemir_pca_chunk_id', 'chunk_id'),
-        CheckConstraint('chunk_id >= 0', name='chk_jukemir_pca_chunk_id_positive'),
-    )
-
-class EmbeddingAuditus(Base):
-    __tablename__ = 'embeddings_auditus'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id'), primary_key=True)
-    chunk_id = Column(Integer, nullable=False, primary_key=True)
-    embedding = Column(Vector(768), nullable=False)
-
-    song = relationship("Song", back_populates="auditus_embeddings")
-
-    __table_args__ = (
-        Index('idx_embeddings_auditus_song_id', 'song_id'),
-        Index('idx_embeddings_auditus_chunk_id', 'chunk_id'),
-        CheckConstraint('chunk_id >= 0', name='chk_auditus_chunk_id_positive'),
-    )
-
-class EmbeddingAuditusPCA250(Base):
-    __tablename__ = 'embeddings_auditus_pca_250'
-
-    song_id = Column(Integer, ForeignKey('songs.song_id'), primary_key=True)
-    chunk_id = Column(Integer, nullable=False, primary_key=True)
-    embedding = Column(Vector(250), nullable=False)
-
-    song = relationship("Song", back_populates="auditus_pca_embeddings")
-    
-    __table_args__ = (
-        Index('idx_embeddings_auditus_pca_song_id', 'song_id'),
-        Index('idx_embeddings_auditus_pca_chunk_id', 'chunk_id'),
-        CheckConstraint('chunk_id >= 0', name='chk_auditus_pca_chunk_id_positive'),
+        UniqueConstraint("song_id", "type", "value", "source", name="uq_song_metadata"),
     )
