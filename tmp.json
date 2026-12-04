@@ -1,1002 +1,3904 @@
 [
     {
-        "id": "31xZ4eFLtF0oYysuOvqbR0",
-        "name": "The White Sheet",
-        "length_ms": 233973,
-        "isrc": "USZXT1035276",
-        "artists": [
+        "id": "4a743399-6223-40ad-b0f4-35f70d43c467",
+        "title": "Halleluhwah (Halleluwa Orbus 2)",
+        "disambiguation": "",
+        "length": 560133,
+        "video": null,
+        "first_release_date": "1997",
+        "artist_credit": [
             {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
             }
         ],
-        "album": {
-            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
-            "name": "The Diary",
-            "release_date": "1994",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "6kYTywTCfycHZcH0WdLyRy",
-        "name": "No Tears",
-        "length_ms": 146280,
-        "isrc": "USZXT1035277",
-        "artists": [
+        "isrcs": null,
+        "score": 100,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
             {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
-            "name": "The Diary",
-            "release_date": "1994",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "2wMC9z6zA191MTY0CcNcWh",
-        "name": "Chin Check",
-        "length_ms": 263040,
-        "isrc": "USPO19900508",
-        "artists": [
-            {
-                "id": "4EnEZVjo3w1cwcQYePccay",
-                "name": "N.W.A."
-            }
-        ],
-        "album": {
-            "id": "2k4SKTM0a5FVN37VvFbxpr",
-            "name": "Greatest Hits",
-            "release_date": "1996-07-02",
-            "release_date_precision": "day",
-            "total_tracks": 21,
-            "slim": true
-        }
-    },
-    {
-        "id": "3PHGWTMoL4X0j2kSmwa5gw",
-        "name": "When We Ride",
-        "length_ms": 309586,
-        "isrc": "USKO10404420",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "09EwNbGvUyu7BDEYG0cJro",
-        "name": "Can't C Me",
-        "length_ms": 330760,
-        "isrc": "USKO10404416",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "13XHuE00ElL5thSxkaEXxK",
-        "name": "Only God Can Judge Me",
-        "length_ms": 296906,
-        "isrc": "USKO10403622",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "1xIxMz1sNQ4b6svH1GuTtF",
-        "name": "Gimme the Loot - 2005 Remaster",
-        "length_ms": 285946,
-        "isrc": "USBB40580807",
-        "artists": [
-            {
-                "id": "5me0Irg2ANcsgc93uaYrpb",
-                "name": "The Notorious B.I.G."
-            }
-        ],
-        "album": {
-            "id": "2HTbQ0RHwukKVXAlTmCZP2",
-            "name": "Ready to Die (The Remaster)",
-            "release_date": "1994-09-13",
-            "release_date_precision": "day",
-            "total_tracks": 19,
-            "slim": true
-        }
-    },
-    {
-        "id": "2Ih217RCGAmyQR68Nn7Cqo",
-        "name": "You Know How We Do It",
-        "length_ms": 232773,
-        "isrc": "USPO10300102",
-        "artists": [
-            {
-                "id": "3Mcii5XWf6E0lrY3Uky4cA",
-                "name": "Ice Cube"
-            }
-        ],
-        "album": {
-            "id": "7JlCbNWZszAdVKZdtHFQ5p",
-            "name": "Lethal Injection",
-            "release_date": "1993-12-07",
-            "release_date_precision": "day",
-            "total_tracks": 12,
-            "slim": true
-        }
-    },
-    {
-        "id": "56niZ4jjLIhRUxBI3PiCy7",
-        "name": "Jesse James",
-        "length_ms": 253880,
-        "isrc": "USZXT1035278",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
-            "name": "The Diary",
-            "release_date": "1994",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "1ScnID8UnbciNsHmz1DyEh",
-        "name": "G's",
-        "length_ms": 279560,
-        "isrc": "USZXT1035279",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
-            "name": "The Diary",
-            "release_date": "1994",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "6ld0SjdFPdZtoWBxzn0Ytp",
-        "name": "I Seen a Man Die",
-        "length_ms": 272680,
-        "isrc": "USZXT1035280",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "2Z1lDWB2EfTUKV5ILxjdvu",
-            "name": "The Diary",
-            "release_date": "1994",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "2Owt9LIdOIY7wG7CuDtdMk",
-        "name": "Untouchable",
-        "length_ms": 253840,
-        "isrc": "USZXT1015317",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "0yEbGVnKvWj4B85rzExJmF",
-            "name": "The Untouchable",
-            "release_date": "1997",
-            "release_date_precision": "year",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "6t4TAxIIsK0vqQRjF9qopK",
-        "name": "For Real",
-        "length_ms": 272466,
-        "isrc": "USZXT1015322",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "0yEbGVnKvWj4B85rzExJmF",
-            "name": "The Untouchable",
-            "release_date": "1997",
-            "release_date_precision": "year",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "5NPv7MhqawQbvqXd0BiJzm",
-        "name": "Smartz",
-        "length_ms": 305400,
-        "isrc": "USZXT1015328",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "0yEbGVnKvWj4B85rzExJmF",
-            "name": "The Untouchable",
-            "release_date": "1997",
-            "release_date_precision": "year",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "3z1XRoI8nqasWmVetlgbiU",
-        "name": "Mr. Scarface",
-        "length_ms": 329666,
-        "isrc": "USVI20200157",
-        "artists": [
-            {
-                "id": "19KwjzvIL92r29IINtlPNP",
-                "name": "Scarface"
-            }
-        ],
-        "album": {
-            "id": "0GpeXsjkK2xLv2xTDEWn45",
-            "name": "Greatest Hits",
-            "release_date": "2002-10-22",
-            "release_date_precision": "day",
-            "total_tracks": 18,
-            "slim": true
-        }
-    },
-    {
-        "id": "4m3gxoAguorjKhon1lclXI",
-        "name": "No Fear",
-        "length_ms": 248640,
-        "isrc": "USPO10600018",
-        "artists": [
-            {
-                "id": "73h5znw4QchoWo2FJXBvp5",
-                "name": "O.G.C."
-            }
-        ],
-        "album": {
-            "id": "3wixh23VQw9BPhGPxvLxrX",
-            "name": "Da Storm",
-            "release_date": "1996-01-01",
-            "release_date_precision": "day",
-            "total_tracks": 15,
-            "slim": true
-        }
-    },
-    {
-        "id": "5hAQqU6fiFmZeEaDDo7soh",
-        "name": "Thun & Kicko (feat. Prodigy)",
-        "length_ms": 236413,
-        "isrc": "CA62E1900190",
-        "artists": [
-            {
-                "id": "4vQLu6vYK0hp8k0fsAzsU8",
-                "name": "Cormega"
+                "id": "1d0a8fcc-1424-41f8-b97c-c84a0c6fc4d8",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Sacrilege",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "9f40b1d4-9b77-39f5-91ed-d8c89f3e6c0b",
+                    "type-id": "0c60f497-ff81-3818-befd-abfc84a4858b",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Sacrilege",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Remix"
+                    ],
+                    "secondary-type-ids": [
+                        "0c60f497-ff81-3818-befd-abfc84a4858b"
+                    ]
+                },
+                "date": "2021-04-29",
+                "country": "XW",
+                "release-events": [
+                    {
+                        "date": "2021-04-29",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 16,
+                "media": [
+                    {
+                        "id": "780e66c4-8b41-4808-853d-33b8c668074b",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "e35476fd-897c-4df7-91f4-681711d097dd",
+                                "number": "7",
+                                "title": "Halleluwah (Halleluwa Orbus 2)",
+                                "length": 560173
+                            }
+                        ],
+                        "track-count": 8,
+                        "track-offset": 6
+                    }
+                ]
             },
             {
-                "id": "1GwxXgEc6oxCKQ5wykWXFs",
-                "name": "Prodigy"
-            }
-        ],
-        "album": {
-            "id": "03VuNlMhOxLLehjGzFeOO8",
-            "name": "The Realness",
-            "release_date": "2001-07-24",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "4AQiKwLaTzoF6Ue0Lzoouq",
-        "name": "Fonk",
-        "length_ms": 325688,
-        "isrc": "QMSMM1502690",
-        "artists": [
-            {
-                "id": "04mwHdsbf5QYDOpktMFpSa",
-                "name": "Universal Production Music"
-            }
-        ],
-        "album": {
-            "id": "4VdyfeTbCMutwoB6Fv65ja",
-            "name": "Rap",
-            "release_date": "1998-08-01",
-            "release_date_precision": "day",
-            "total_tracks": 17,
-            "slim": true
-        }
-    },
-    {
-        "id": "7HRC6u16H4aWONVpHIORnw",
-        "name": "Never B Peace - Nitty Remix",
-        "length_ms": 299360,
-        "isrc": "USIR10211775",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
+                "id": "1c7f8109-5bf5-49c5-a675-b6b7a9ecd748",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 2,
+                "title": "Sacrilege",
+                "status": "Official",
+                "disambiguation": "Reissue",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "9f40b1d4-9b77-39f5-91ed-d8c89f3e6c0b",
+                    "type-id": "0c60f497-ff81-3818-befd-abfc84a4858b",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Sacrilege",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Remix"
+                    ],
+                    "secondary-type-ids": [
+                        "0c60f497-ff81-3818-befd-abfc84a4858b"
+                    ]
+                },
+                "date": "2011-12-12",
+                "country": "XW",
+                "release-events": [
+                    {
+                        "date": "2011-12-12",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 16,
+                "media": [
+                    {
+                        "id": "0bacefe2-1dde-3b8b-a450-0ea6fcecfe02",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "fc530d6e-4d93-48a6-b86a-047dc59290d1",
+                                "number": "7",
+                                "title": "Halleluwah (Halleluwa Orbus 2)",
+                                "length": 560173
+                            }
+                        ],
+                        "track-count": 8,
+                        "track-offset": 6
+                    }
+                ]
             },
             {
-                "id": "2PLfAUDdt1zaP2rPvJ0L1m",
-                "name": "E.D.I. Mean"
+                "id": "a67a3a4d-7e8f-4732-8951-3286036a098d",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Sacrilege",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "9f40b1d4-9b77-39f5-91ed-d8c89f3e6c0b",
+                    "type-id": "0c60f497-ff81-3818-befd-abfc84a4858b",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Sacrilege",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Remix"
+                    ],
+                    "secondary-type-ids": [
+                        "0c60f497-ff81-3818-befd-abfc84a4858b"
+                    ]
+                },
+                "date": "1997",
+                "country": "US",
+                "release-events": [
+                    {
+                        "date": "1997",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 16,
+                "media": [
+                    {
+                        "id": "33b3096f-42be-3ea9-b296-643ae15fe94b",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "4089df7a-56a5-3914-a741-6a2e673b165f",
+                                "number": "7",
+                                "title": "Halleluhwah (Halleluwa Orbus 2)",
+                                "length": 560133
+                            }
+                        ],
+                        "track-count": 8,
+                        "track-offset": 6
+                    }
+                ]
             },
             {
-                "id": "6kbCmJmRthByySAmiqXI0c",
-                "name": "Kastro"
+                "id": "c09344e2-d4f7-372d-ba7d-19924d06c608",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Sacrilege",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "9f40b1d4-9b77-39f5-91ed-d8c89f3e6c0b",
+                    "type-id": "0c60f497-ff81-3818-befd-abfc84a4858b",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Sacrilege",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Remix"
+                    ],
+                    "secondary-type-ids": [
+                        "0c60f497-ff81-3818-befd-abfc84a4858b"
+                    ]
+                },
+                "date": "1997",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1997",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 16,
+                "media": [
+                    {
+                        "id": "a1f65da4-00da-3610-8461-92841d61e8ab",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "add343df-134a-3187-866e-d91728db58b9",
+                                "number": "7",
+                                "title": "Halleluhwah (Halleluwa Orbus 2)",
+                                "length": 560133
+                            }
+                        ],
+                        "track-count": 8,
+                        "track-offset": 6
+                    }
+                ]
             }
         ],
-        "album": {
-            "id": "5tue3HeaFm6XHyYXhI1kww",
-            "name": "Better Dayz",
-            "release_date": "2002-01-01",
-            "release_date_precision": "day",
-            "total_tracks": 26,
-            "slim": true
-        }
-    },
-    {
-        "id": "0B8drtTSp68pZdkmVrG9ZA",
-        "name": "Twinz (Deep Cover 98) (feat. Fat Joe)",
-        "length_ms": 228173,
-        "isrc": "USLR59900121",
-        "artists": [
+        "tags": [
             {
-                "id": "2Xu7q46Hf02xOoEIm4E1Qs",
-                "name": "Big Pun"
+                "name": "electronic",
+                "count": 1
             },
             {
-                "id": "3ScY9CQxNLQei8Umvpx5g6",
-                "name": "Fat Joe"
-            }
-        ],
-        "album": {
-            "id": "3IIHk2ZLXKWuVAjCbQ9g4Y",
-            "name": "Capital Punishment",
-            "release_date": "1998-04-28",
-            "release_date_precision": "day",
-            "total_tracks": 24,
-            "slim": true
-        }
-    },
-    {
-        "id": "0snDRsjNRMJhm7SVja8l6J",
-        "name": "MC's Act Like They Don't Know",
-        "length_ms": 295933,
-        "isrc": "USJI18800016",
-        "artists": [
-            {
-                "id": "2gINJ8xw86xawPyGvx1bla",
-                "name": "KRS-One"
-            }
-        ],
-        "album": {
-            "id": "17C90B1H8gxYa664SSVM9x",
-            "name": "KRS-One",
-            "release_date": "1995-10-10",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "33EvfEwe9JrbEt0PP1lIbt",
-        "name": "Damien",
-        "length_ms": 222160,
-        "isrc": "USRL19800740",
-        "artists": [
-            {
-                "id": "1HwM5zlC5qNWhJtM00yXzG",
-                "name": "DMX"
-            }
-        ],
-        "album": {
-            "id": "2xIhksIizs6gWdRBYdiTLc",
-            "name": "It's Dark And Hell Is Hot",
-            "release_date": "1998-05-01",
-            "release_date_precision": "day",
-            "total_tracks": 19,
-            "slim": true
-        }
-    },
-    {
-        "id": "0Z2J91b2iTGLVTZC4fKgxf",
-        "name": "Hit 'Em Up - Single Version",
-        "length_ms": 312626,
-        "isrc": "USUG10801475",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
+                "name": "drum and bass",
+                "count": 1
             },
             {
-                "id": "2jp3Fk52x0HbymU0lNYbSC",
-                "name": "Outlawz"
-            }
-        ],
-        "album": {
-            "id": "1WBZyULtlANBKed7Zf9cDP",
-            "name": "Greatest Hits",
-            "release_date": "1998-01-01",
-            "release_date_precision": "day",
-            "total_tracks": 25,
-            "slim": true
-        }
-    },
-    {
-        "id": "4OdaKjTaebgdY1BqgK6D39",
-        "name": "Guard Your Grill",
-        "length_ms": 302693,
-        "isrc": "USTB10300157",
-        "artists": [
-            {
-                "id": "4Otx4bRLSfpah5kX8hdgDC",
-                "name": "Naughty By Nature"
-            }
-        ],
-        "album": {
-            "id": "7f2uv1aSmzTMlPXDFiZCra",
-            "name": "Naughty By Nature",
-            "release_date": "1991-09-03",
-            "release_date_precision": "day",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "33ZXjLCpiINn8eQIDYEPTD",
-        "name": "Shook Ones, Pt. II",
-        "length_ms": 325506,
-        "isrc": "USRC19401295",
-        "artists": [
-            {
-                "id": "6O2zJ0tId7g07yzHtX0yap",
-                "name": "Mobb Deep"
-            }
-        ],
-        "album": {
-            "id": "1cCAb1vN8uUsdfEylVmTLs",
-            "name": "The Infamous",
-            "release_date": "1995-04-25",
-            "release_date_precision": "day",
-            "total_tracks": 16,
-            "slim": true
-        }
-    },
-    {
-        "id": "1v5cgIyffYtfEx0swttdoE",
-        "name": "Bring Da Ruckus",
-        "length_ms": 251266,
-        "isrc": "USRC19300126",
-        "artists": [
-            {
-                "id": "34EP7KEpOjXcM2TCat1ISk",
-                "name": "Wu-Tang Clan"
-            }
-        ],
-        "album": {
-            "id": "3tQd5mwBtVyxCoEo4htGAV",
-            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
-            "release_date": "1993-11-09",
-            "release_date_precision": "day",
-            "total_tracks": 15,
-            "slim": true
-        }
-    },
-    {
-        "id": "1dizvxctg9dHEyaYTFufVi",
-        "name": "Gz And Hustlas (feat. Nancy Fletcher)",
-        "length_ms": 275893,
-        "isrc": "USKO10403603",
-        "artists": [
-            {
-                "id": "7hJcb9fa4alzcOq3EaNPoG",
-                "name": "Snoop Dogg"
+                "name": "experimental",
+                "count": 1
             },
             {
-                "id": "3E2vuvr0IQbReTbXw2MhX8",
-                "name": "Nancy Fletcher"
-            }
-        ],
-        "album": {
-            "id": "7f9KDGqY7X2VLBM5aA66KM",
-            "name": "Doggystyle",
-            "release_date": "1993",
-            "release_date_precision": "year",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "7dJiDDo32YBDppIe3ZwiNP",
-        "name": "No More Pain",
-        "length_ms": 374800,
-        "isrc": "USKO10403611",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "24vNw0Z0srb4zYXwrakw8E",
-        "name": "Wu-Tang Clan Ain't Nuthing ta F' Wit",
-        "length_ms": 216040,
-        "isrc": "USRC19300132",
-        "artists": [
-            {
-                "id": "34EP7KEpOjXcM2TCat1ISk",
-                "name": "Wu-Tang Clan"
-            }
-        ],
-        "album": {
-            "id": "3tQd5mwBtVyxCoEo4htGAV",
-            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
-            "release_date": "1993-11-09",
-            "release_date_precision": "day",
-            "total_tracks": 15,
-            "slim": true
-        }
-    },
-    {
-        "id": "5Ddu4AaN1VaZ1MTg1neCl7",
-        "name": "2 Of Amerikaz Most Wanted",
-        "length_ms": 246533,
-        "isrc": "USKO10403609",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "1Sgj10byiGzPpI2IrXSFEn",
-        "name": "Protect Ya Neck",
-        "length_ms": 291266,
-        "isrc": "USRC19305620",
-        "artists": [
-            {
-                "id": "34EP7KEpOjXcM2TCat1ISk",
-                "name": "Wu-Tang Clan"
-            }
-        ],
-        "album": {
-            "id": "3tQd5mwBtVyxCoEo4htGAV",
-            "name": "Enter The Wu-Tang (36 Chambers) [Expanded Edition]",
-            "release_date": "1993-11-09",
-            "release_date_precision": "day",
-            "total_tracks": 15,
-            "slim": true
-        }
-    },
-    {
-        "id": "3e2RummiGY9D0ONQCqA3aM",
-        "name": "Year of the Nine",
-        "length_ms": 178800,
-        "isrc": "FR6V82196299",
-        "artists": [
-            {
-                "id": "4om8IRs6litb8VA4mxgMxe",
-                "name": "Brother Arthur"
-            }
-        ],
-        "album": {
-            "id": "3kSzIaRlBfjRFwBy0azokC",
-            "name": "La Cliqua (Double H Production pr\u00e9sente)",
-            "release_date": "1995-10-17",
-            "release_date_precision": "day",
-            "total_tracks": 28,
-            "slim": true
-        }
-    },
-    {
-        "id": "3ChrsWaePaUqfw9erTQjE8",
-        "name": "4 Eyes 2 Heads",
-        "length_ms": 207800,
-        "isrc": "USUM71403972",
-        "artists": [
-            {
-                "id": "33ay6frFAk5xRMXayOWsil",
-                "name": "Twinz"
-            }
-        ],
-        "album": {
-            "id": "15sReRs0i0El4TctenkSo7",
-            "name": "Conversation",
-            "release_date": "1995-08-22",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "2tyF3qLQHDweok9i7r6t7m",
-        "name": "That's When Ya Lost (feat. Pep Love)",
-        "length_ms": 214733,
-        "isrc": "USJI10400403",
-        "artists": [
-            {
-                "id": "5Rzqmz1zAszembFHGZQuAt",
-                "name": "Souls Of Mischief"
+                "name": "electro",
+                "count": 1
             },
             {
-                "id": "4onNLSRXS0x0dZaisdMo4E",
-                "name": "Pep Love"
+                "name": "indie",
+                "count": 1
             }
         ],
-        "album": {
-            "id": "7aSjaEi3OQ2aZemcJDhMb1",
-            "name": "93 'til Infinity",
-            "release_date": "1993-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
+        "genres": null,
+        "rating": null,
+        "annotation": null
     },
     {
-        "id": "1wCcCCocowxdDF0igFaFgh",
-        "name": "Skandalouz",
-        "length_ms": 248693,
-        "isrc": "USKO10403600",
-        "artists": [
+        "id": "2ce6650b-0686-46e8-a673-e1cc20b89087",
+        "title": "Halleluhwah",
+        "disambiguation": "",
+        "length": 583000,
+        "video": null,
+        "first_release_date": "1994",
+        "artist_credit": [
             {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
             }
         ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "4L1aB9H3HGsVstHlOM6Yz6",
-        "name": "Shorty Wanna Be A Thug",
-        "length_ms": 231653,
-        "isrc": "USKO10404417",
-        "artists": [
+        "isrcs": null,
+        "score": 90,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
             {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
+                "id": "3a558049-6e9d-4e2a-8bb3-ed06cd5bb004",
+                "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 1,
+                "title": "Horrortrip in the Paperhouse",
+                "status": "Bootleg",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "96420a45-af5b-43bc-9cac-155f6ab2b3a7",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Horrortrip in the Paperhouse",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation",
+                        "Live"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                        "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+                    ]
+                },
+                "date": "1994",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1994",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 6,
+                "media": [
+                    {
+                        "id": "77c101f5-6dbd-36d2-8479-ed9c57f9e538",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "5b258c42-47d3-3c59-bc1e-b01f58ee5c00",
+                                "number": "5",
+                                "title": "Halleluhwah",
+                                "length": 583000
+                            }
+                        ],
+                        "track-count": 6,
+                        "track-offset": 4
+                    }
+                ]
             }
         ],
-        "album": {
-            "id": "4CzT5ueFBRpbILw34HQYxi",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
     },
     {
-        "id": "1OYjATyA5kqLK3CfYfvg3y",
-        "name": "Duel Of The Iron Mic",
-        "length_ms": 246226,
-        "isrc": "USGF19581312",
-        "artists": [
+        "id": "3d24a70f-e0b9-49fb-9d19-e84f396ceaf4",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 1641000,
+        "video": null,
+        "first_release_date": null,
+        "artist_credit": [
             {
-                "id": "6ns6XAOsw4B0nDUIovAOUO",
-                "name": "GZA"
+                "name": "CAN",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "562fac6e-f7be-4809-8775-d5dd41685698",
+                "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 1,
+                "title": "1973-03-02: Cologne, West Germany",
+                "status": "Bootleg",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "536185ed-8d93-399c-b9a4-7f0a4b9863d8",
+                    "title": "1973-03-02: Cologne, West Germany",
+                    "secondary-types": [
+                        "Live"
+                    ],
+                    "secondary-type-ids": [
+                        "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+                    ]
+                },
+                "track-count": 4,
+                "media": [
+                    {
+                        "id": "5def4267-c84f-39a4-ad26-5b1278d3df2d",
+                        "position": 1,
+                        "track": [
+                            {
+                                "id": "6f853e38-eab5-39af-a605-a7832325ce33",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1641000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "fe34e586-e84c-4ddc-97e2-651221b62dfb",
+        "title": "Halleluwah",
+        "disambiguation": "part of \u201cDisconnect\u201d DJ\u2010mix",
+        "length": 179813,
+        "video": null,
+        "first_release_date": "2010",
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "56a9770a-bb6f-451a-9261-fd6cd682c3c7",
+                "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+                "artist-credit-id": "39f46d33-e3da-3a22-8990-ec34b211dfeb",
+                "count": 1,
+                "title": "Disconnect",
+                "status": "Promotion",
+                "artist-credit": [
+                    {
+                        "name": "Leo Zero",
+                        "artist": {
+                            "id": "d29607bf-ed73-422f-a597-f5259da13c93",
+                            "name": "Leo Zero",
+                            "sort-name": "Leo Zero",
+                            "disambiguation": "UK DJ/producer Leo Elstob based in London"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "f3119a47-7229-4483-ae7b-a6f6407b79d8",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Disconnect",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation",
+                        "DJ-mix"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                        "0d47f47a-3fe5-3d69-ac9d-d566c23968bf"
+                    ]
+                },
+                "date": "2010",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2010",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 17,
+                "media": [
+                    {
+                        "id": "112b723f-06c9-3608-9549-ebfc96a7c5b7",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "b628a9db-6501-4fb2-9f6f-ff471b0cf15c",
+                                "number": "14",
+                                "title": "Halleluwah",
+                                "length": 179813
+                            }
+                        ],
+                        "track-count": 17,
+                        "track-offset": 13
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "23c0f1f6-7c49-4f4b-bd1d-2fda8b110476",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 1108133,
+        "video": null,
+        "first_release_date": "1971",
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": [
+            "DEX170420604"
+        ],
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "46110fc2-125f-4325-b74b-394afa503b29",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2014-06-13",
+                "country": "XE",
+                "release-events": [
+                    {
+                        "date": "2014-06-13",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "394606d8-cec2-46bd-9ba9-42b4d59c7c4f",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "608c5b8a-75dc-4084-877c-ca3ab014df0a",
+                                "number": "B",
+                                "title": "Halleluhwah",
+                                "length": 1102000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "0ME1RawvWt3qOJnYnxVqeh",
-                "name": "Masta Killa"
+                "id": "e845dc70-f942-43d6-91e5-222e58cd2264",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1983",
+                "country": "JP",
+                "release-events": [
+                    {
+                        "date": "1983",
+                        "area": {
+                            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+                            "name": "Japan",
+                            "sort-name": "Japan",
+                            "iso-3166-1-codes": [
+                                "JP"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "50801b26-ff21-4905-a2e7-e603c4ae86fe",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "4b8c95f7-a1b9-47ae-92ee-e4730638baf1",
+                                "number": "B",
+                                "title": "Halleluwah",
+                                "length": 1102000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "0Ljv2YoYC1aaFPbBlKvDwI",
-                "name": "Dreddy Kruger"
+                "id": "da964737-73dc-4f0d-bbc3-89a442b41c55",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004-10-11",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "b620569a-8643-4219-a44a-4b6435a65017",
+                        "position": 2,
+                        "format": "Hybrid SACD (SACD layer)",
+                        "track": [
+                            {
+                                "id": "8b76a6a4-ed75-43b2-8ce9-102fc2bb2e1a",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "4OBbOrkD4geIjOLrICN3wO",
-                "name": "Inspectah Deck"
+                "id": "da964737-73dc-4f0d-bbc3-89a442b41c55",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004-10-11",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "7bc747fa-2554-4f50-bf83-3807fe74a1bc",
+                        "position": 1,
+                        "format": "Hybrid SACD (CD layer)",
+                        "track": [
+                            {
+                                "id": "67ef0e43-fbac-4fb0-904f-6db5b48608fa",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "50NoVNy9GU1lCrDV8iGpyu",
-                "name": "Ol' Dirty Bastard"
-            }
-        ],
-        "album": {
-            "id": "3k8xoyOXkGgZxUKgpmxz4P",
-            "name": "Liquid Swords",
-            "release_date": "1995-11-07",
-            "release_date_precision": "day",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "5g9lS8deSIxItFBmZRC4vN",
-        "name": "Ambitionz Az A Ridah",
-        "length_ms": 278386,
-        "isrc": "USKO10403591",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
-            }
-        ],
-        "album": {
-            "id": "78iX7tMceN0FsnmabAtlOC",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "4VQNCzfZ3MdHEwwErNXpBo",
-        "name": "All Eyez On Me (ft. Big Syke)",
-        "length_ms": 307773,
-        "isrc": "USKO10404425",
-        "artists": [
-            {
-                "id": "1ZwdS5xdxEREPySFridCfh",
-                "name": "2Pac"
+                "id": "bbb829c1-6427-4dcb-96a0-c3932bdd789d",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "remastered",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2019-07",
+                "country": "AT",
+                "release-events": [
+                    {
+                        "date": "2019-07",
+                        "area": {
+                            "id": "caac77d1-a5c8-3e6e-8e27-90b44dcc1446",
+                            "name": "Austria",
+                            "sort-name": "Austria",
+                            "iso-3166-1-codes": [
+                                "AT"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2019-07",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2019-07",
+                        "area": {
+                            "id": "1333ff06-8e3d-3c8e-9f3a-13a2a38b41df",
+                            "name": "Switzerland",
+                            "sort-name": "Switzerland",
+                            "iso-3166-1-codes": [
+                                "CH"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "b73f178f-e647-3f8d-b6f5-bb2888ae9ea5",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "a4072172-223f-405e-8664-0e12e898dc40",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1112453
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "1maL4VUV2xlhckz4MpJSlW",
-                "name": "Big Syke"
-            }
-        ],
-        "album": {
-            "id": "78iX7tMceN0FsnmabAtlOC",
-            "name": "All Eyez On Me",
-            "release_date": "1996-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 27,
-            "slim": true
-        }
-    },
-    {
-        "id": "2DhL7DtMmxmqrCUB2NAlLm",
-        "name": "Tha Shiznit",
-        "length_ms": 280613,
-        "isrc": "USKO10403592",
-        "artists": [
-            {
-                "id": "7hJcb9fa4alzcOq3EaNPoG",
-                "name": "Snoop Dogg"
-            }
-        ],
-        "album": {
-            "id": "5IFOummNcGXY3qCBWRchqP",
-            "name": "Doggystyle",
-            "release_date": "1993-11-23",
-            "release_date_precision": "day",
-            "total_tracks": 13,
-            "slim": true
-        }
-    },
-    {
-        "id": "5PONCrsJnRyMsHBsnUS6I9",
-        "name": "Still",
-        "length_ms": 239973,
-        "isrc": "USZXT1045456",
-        "artists": [
-            {
-                "id": "3f5fB1YUbkUnW7cf7I0R48",
-                "name": "Geto Boys"
-            }
-        ],
-        "album": {
-            "id": "06BLB0YP19RZgiqvYwho9A",
-            "name": "The Resurrection",
-            "release_date": "1996-04-02",
-            "release_date_precision": "day",
-            "total_tracks": 15,
-            "slim": true
-        }
-    },
-    {
-        "id": "0NxTDkes19DzkFCo3ZHTGU",
-        "name": "I Against I",
-        "length_ms": 343600,
-        "isrc": "GBAAA0200130",
-        "artists": [
-            {
-                "id": "6FXMGgJwohJLUSr5nVlf9X",
-                "name": "Massive Attack"
+                "id": "5c572fc9-c82b-407d-8b44-3dbdc2873474",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004-11-18",
+                "country": "AT",
+                "release-events": [
+                    {
+                        "date": "2004-11-18",
+                        "area": {
+                            "id": "caac77d1-a5c8-3e6e-8e27-90b44dcc1446",
+                            "name": "Austria",
+                            "sort-name": "Austria",
+                            "iso-3166-1-codes": [
+                                "AT"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2004-11-18",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2004-11-18",
+                        "area": {
+                            "id": "1333ff06-8e3d-3c8e-9f3a-13a2a38b41df",
+                            "name": "Switzerland",
+                            "sort-name": "Switzerland",
+                            "iso-3166-1-codes": [
+                                "CH"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "3ad06440-27bc-359a-bcf7-885595529408",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "5d2c2995-bcde-4b65-9adc-73c7dc397547",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1111000
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "0Mz5XE0kb1GBnbLQm2VbcO",
-                "name": "Mos Def"
-            }
-        ],
-        "album": {
-            "id": "7zStFFchvz5mF2ScwL9Hyi",
-            "name": "I Against I",
-            "release_date": "2002-03-19",
-            "release_date_precision": "day",
-            "total_tracks": 2,
-            "slim": true
-        }
-    },
-    {
-        "id": "1DWJoMbCdpRzkY56hFfj69",
-        "name": "Morals",
-        "length_ms": 213840,
-        "isrc": "USZXT0810148",
-        "artists": [
-            {
-                "id": "5A9hqRsPjYVEmUrnyghqmI",
-                "name": "The UMC's"
-            }
-        ],
-        "album": {
-            "id": "5MCWPdH6xrpQdYQcMz6yVV",
-            "name": "Fruits Of Nature",
-            "release_date": "1991-02-22",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "2H3Ee8gYFvCZ2ivuOl5wwI",
-        "name": "Make Your Mind Up",
-        "length_ms": 230813,
-        "isrc": "USJI10400411",
-        "artists": [
-            {
-                "id": "5Rzqmz1zAszembFHGZQuAt",
-                "name": "Souls Of Mischief"
-            }
-        ],
-        "album": {
-            "id": "7aSjaEi3OQ2aZemcJDhMb1",
-            "name": "93 'til Infinity",
-            "release_date": "1993-02-13",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "68Gq98kLd7DwjYIBssNRkE",
-        "name": "Dirty D's Theme (Hoe Or Die)",
-        "length_ms": 287826,
-        "isrc": "USJI10300854",
-        "artists": [
-            {
-                "id": "5Rzqmz1zAszembFHGZQuAt",
-                "name": "Souls Of Mischief"
-            }
-        ],
-        "album": {
-            "id": "07OOJTZGJ0D5C61tEXjqIC",
-            "name": "No Man's Land",
-            "release_date": "1995-09-28",
-            "release_date_precision": "day",
-            "total_tracks": 16,
-            "slim": true
-        }
-    },
-    {
-        "id": "7A78dicsG3o2drpJLWbT6f",
-        "name": "I Ain't Goin' Out Like That",
-        "length_ms": 267933,
-        "isrc": "USSM19303132",
-        "artists": [
-            {
-                "id": "4P0dddbxPil35MNN9G2MEX",
-                "name": "Cypress Hill"
-            }
-        ],
-        "album": {
-            "id": "02lktkm4J7K7N8T63Gm7KX",
-            "name": "Black Sunday",
-            "release_date": "1993-07-20",
-            "release_date_precision": "day",
-            "total_tracks": 14,
-            "slim": true
-        }
-    },
-    {
-        "id": "0T2AYQdV9KRC8y8FC1jKq4",
-        "name": "Eye for a Eye (Your Beef Is Mines) (feat. Nas & Raekwon)",
-        "length_ms": 288306,
-        "isrc": "USRC19501712",
-        "artists": [
-            {
-                "id": "6O2zJ0tId7g07yzHtX0yap",
-                "name": "Mobb Deep"
+                "id": "7f8a4f1f-2bc1-4b97-a2b6-ae69cc0dfb68",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1998",
+                "country": "XE",
+                "release-events": [
+                    {
+                        "date": "1998",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "c510789b-a3d5-30ee-ba9c-c6694c21cb3c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "a65e8af9-5d74-42ba-8478-bd525569a386",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "20qISvAhX20dpIbOOzGK3q",
-                "name": "Nas"
+                "id": "637764d9-26fd-4aba-8356-500496d0c0ff",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 3,
+                "title": "CAN Box 2",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "24698ba3-ee96-437b-8381-8d98a15c75f8",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "CAN Box 2",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1991-04-21",
+                "country": "JP",
+                "release-events": [
+                    {
+                        "date": "1991-04-21",
+                        "area": {
+                            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+                            "name": "Japan",
+                            "sort-name": "Japan",
+                            "iso-3166-1-codes": [
+                                "JP"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "351590f3-92e7-3c21-9e30-2af74aff2d73",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "19f2268f-3716-46c2-9aa7-391d5f866888",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1104133
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
             },
             {
-                "id": "2yQf6b8hxahZaT5dHlWaB1",
-                "name": "Raekwon"
+                "id": "44dd1632-b9c9-4c5f-bdab-2da0cd2372d8",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "Remastered Edition",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2014",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2014",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "01226a2b-8f4a-36db-b158-27ee6979413d",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "cbd44565-e24e-40e4-9491-0c3ba808111f",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1112000
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "c57bb0ce-6086-4f1c-a1e2-6123b3d634b8",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2004",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "74608dab-4e4a-3d0d-81e3-d2d7eef94031",
+                        "position": 2,
+                        "format": "Hybrid SACD (SACD layer, 2 channels)",
+                        "track": [
+                            {
+                                "id": "98c5ff18-bf22-4f90-a74b-e0c7aa96b1bb",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108000
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "c57bb0ce-6086-4f1c-a1e2-6123b3d634b8",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2004",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "69966e73-e084-3273-bd8b-41ffe05d5d58",
+                        "position": 1,
+                        "format": "Hybrid SACD (CD layer)",
+                        "track": [
+                            {
+                                "id": "6386021c-aa52-49a2-bab0-38a8a0fa279d",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "af823681-7f88-451e-96d2-2aa26585f6f3",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "2011 remastered",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2011-12-12",
+                "country": "CA",
+                "release-events": [
+                    {
+                        "date": "2011-12-12",
+                        "area": {
+                            "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+                            "name": "Canada",
+                            "sort-name": "Canada",
+                            "iso-3166-1-codes": [
+                                "CA"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2011-12-12",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2021-04-01",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "f24e7950-e7ce-3822-9cbf-e44430942cf4",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "b8890d7d-c34d-45cf-8bb8-5c5dce70520b",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1111599
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "b96450bb-5a81-440f-b5bc-9de46b0b4dc7",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1991",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1991",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 4,
+                "media": [
+                    {
+                        "id": "7248f492-2c2f-3af2-bf5b-d0211af7b7b1",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "05372481-049e-3893-b2eb-3cd3aed5c25e",
+                                "number": "4",
+                                "title": "Helleluhwah",
+                                "length": 1104133
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "f832abbf-e465-4025-9b95-f5f51773e6f0",
+                "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Bootleg",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004",
+                "country": "RU",
+                "release-events": [
+                    {
+                        "date": "2004",
+                        "area": {
+                            "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+                            "name": "Russia",
+                            "sort-name": "Russia",
+                            "iso-3166-1-codes": [
+                                "RU"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "4310de6d-8cff-3c3f-b15d-35238206e03c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "3ba4d817-50bc-3507-b622-742192f1c943",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108053
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "8c75af89-acca-384b-85f6-9c9b3688363d",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1971",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1971",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "1b5c17ab-b433-3570-8f07-326e6f4a07ef",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "a74f59bb-4a49-397f-b7ac-de4b97a8fbf3",
+                                "number": "B",
+                                "title": "Halleluwah",
+                                "length": 1110000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "d7679f12-0295-4dd6-9f9c-7258d2829ffa",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1971",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1971",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "962e4ce7-1800-3e87-90cf-d8363d0ade77",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "1c336558-8a37-3d58-8d7a-9d33e9f40903",
+                                "number": "B",
+                                "title": "Halleluhwah",
+                                "length": 1110000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "3793751c-f89a-457d-a0e4-0c39c6691fdd",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2014-09-02",
+                "country": "US",
+                "release-events": [
+                    {
+                        "date": "2014-09-02",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "890ab1c2-e9ed-3bcc-a053-cc6cdb277aed",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "40cb5b20-8f56-437b-a986-e7a91ecc4376",
+                                "number": "B",
+                                "title": "Halleluhwah",
+                                "length": 1102000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "19d8b6a2-51ed-4ed9-a9ce-d201e501e65d",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2013-10-01",
+                "country": "XW",
+                "release-events": [
+                    {
+                        "date": "2013-10-01",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "108825da-0164-3bd3-aa33-e8fc7743c108",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "89520ec6-8679-44dd-a34c-90bd01a9d170",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1112502
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "9f4eaaab-61b6-4f6f-b6f9-8e634a5a175d",
+                "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "Mojo Presents: The Roots of the Sex Pistols",
+                "status": "Promotion",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "63883f2f-ee26-3a38-881c-33620622a001",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Mojo Presents: The Roots of the Sex Pistols",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "2005-05",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2005-05",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 15,
+                "media": [
+                    {
+                        "id": "8f284659-5ec7-3a76-a55e-d36b867b999c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "6c1588ed-91aa-314d-9772-ab22e3603277",
+                                "number": "14",
+                                "title": "Hallelujah",
+                                "length": 1109880
+                            }
+                        ],
+                        "track-count": 15,
+                        "track-offset": 13
+                    }
+                ]
+            },
+            {
+                "id": "ff4ab823-103b-4cb3-ade8-229abe5919a4",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2011",
+                "country": "US",
+                "release-events": [
+                    {
+                        "date": "2011",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 10,
+                "media": [
+                    {
+                        "id": "87a53989-14e2-39fe-b312-dac2c33e66ee",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "dde775a1-5821-45b8-adb1-1673e34d360c",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1112733
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "d0154297-5df3-4885-9a26-9d337b27218d",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2011-11-14",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2011-11-14",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 10,
+                "media": [
+                    {
+                        "id": "10a2815a-a2b9-34ab-97f3-d87ba072a3de",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "9ae87471-07c8-3977-917f-7ec5dbc7f34f",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1112733
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "82678bb7-731f-4da6-a845-be9a0f9a2cb9",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "remastered edition",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2008-02-05",
+                "country": "US",
+                "release-events": [
+                    {
+                        "date": "2008-02-05",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "a10fa093-062b-3d46-8d07-3619150f3dd4",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "ed5d2ab0-80e6-35e8-b756-df3200ccebc4",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1112453
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "c2d5e8d7-11e7-44db-bcb6-6c255a750c22",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2007-10-22",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2007-10-22",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "5085d882-e925-34d6-8d56-5c1bc1786381",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "0a6627b6-84f3-3c60-bcee-f95e2290b581",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1112453
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "e6e0a605-ab18-4c6c-b0c4-a134c6ec8019",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "remastered edition",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2007",
+                "country": "XE",
+                "release-events": [
+                    {
+                        "date": "2007",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "3b688738-c3f7-381e-9401-1c64906502ef",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "f46da287-f145-3700-b6bd-44847ff1ba09",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1112453
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "6d4a653b-ddbe-3085-816b-ec9a97a3e8be",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2005-06-17",
+                "country": "JP",
+                "release-events": [
+                    {
+                        "date": "2005-06-17",
+                        "area": {
+                            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+                            "name": "Japan",
+                            "sort-name": "Japan",
+                            "iso-3166-1-codes": [
+                                "JP"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "2658f234-fcdb-34bd-8117-39de0db09220",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "688bba92-d1ef-3f19-bf35-8edea424ab10",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "433b100d-83b2-4b51-9e34-947f12b2a2cb",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004",
+                "country": "FR",
+                "release-events": [
+                    {
+                        "date": "2004",
+                        "area": {
+                            "id": "08310658-51eb-3801-80de-5a0739207115",
+                            "name": "France",
+                            "sort-name": "France",
+                            "iso-3166-1-codes": [
+                                "FR"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "463e9af2-d09a-37fb-b81b-bf74896b6692",
+                        "position": 1,
+                        "format": "Hybrid SACD",
+                        "track": [
+                            {
+                                "id": "80964a57-8075-4d73-bf10-8582679ca2f1",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "35dc6d9e-c93d-4c12-863d-269cd1076ff2",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "Reissue, Remastered",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004-10-11",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    },
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "1deb6e2e-f2a8-32c2-8762-b063957261f7",
+                        "position": 1,
+                        "format": "SACD",
+                        "track": [
+                            {
+                                "id": "fcb8a50f-7270-3a4b-b375-4d9474045c9e",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "2a4c0073-d32c-495e-9792-5c022c56f0b7",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "disambiguation": "no barcode",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1989",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1989",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "db092ba6-1f79-38a8-b952-bb82e3bbbfdb",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "450af535-e4dc-4e63-87ed-62a8efca7797",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "8309039e-d9db-3e70-8e53-3c2f9b162da4",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1991",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1991",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "9b33e781-b397-3594-99b9-fe1546dbf69c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "97749dd6-7f2d-3d8e-91b5-e3dc7ec49b44",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "41e92493-43cd-3a2d-acdd-0c9029979180",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2004-10-11",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "2004-10-11",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "59d11b39-f9a8-3e32-b932-f684efdc5d2d",
+                        "position": 1,
+                        "format": "SACD",
+                        "track": [
+                            {
+                                "id": "1d7db407-9741-338a-84c5-f2c20f1d0ae8",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1108133
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
+            },
+            {
+                "id": "923de8f0-a39c-4e3a-bf6f-38f5def1db2b",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "2012-07-02",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2012-07-02",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "e9e7a7fd-dbef-3eb9-b246-d230f5e806a0",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "2635203c-2d11-4364-ade4-a9f7c8f70c55",
+                                "number": "4",
+                                "title": "Halleluhwah",
+                                "length": 1112453
+                            }
+                        ],
+                        "track-count": 7,
+                        "track-offset": 3
+                    }
+                ]
             }
         ],
-        "album": {
-            "id": "1cCAb1vN8uUsdfEylVmTLs",
-            "name": "The Infamous",
-            "release_date": "1995-04-25",
-            "release_date_precision": "day",
-            "total_tracks": 16,
-            "slim": true
-        }
+        "tags": [
+            {
+                "name": "rock",
+                "count": 2
+            },
+            {
+                "name": "electronic",
+                "count": 1
+            },
+            {
+                "name": "progressive rock",
+                "count": 2
+            },
+            {
+                "name": "krautrock",
+                "count": 5
+            },
+            {
+                "name": "psychedelic rock",
+                "count": 2
+            },
+            {
+                "name": "experimental rock",
+                "count": 1
+            }
+        ],
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "c66325eb-daa8-476f-8f6c-6235af4c613c",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 1106314,
+        "video": null,
+        "first_release_date": "1981",
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "454697c5-01b3-4075-a15b-48dc0b87f5da",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Tago Mago",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "13d08c0e-14e2-30b2-9ad7-5f501761a8ea",
+                    "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Tago Mago",
+                    "primary-type": "Album"
+                },
+                "date": "1981",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1981",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 7,
+                "media": [
+                    {
+                        "id": "b2e663a0-6168-3785-a04a-c4252ee5a7f5",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "c0d14b5a-e690-4047-9823-031ea44fa50c",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 1106314
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "c770da8d-6b90-4dce-845c-001e5fa11f18",
+        "title": "Halleluwah",
+        "disambiguation": "edited version",
+        "length": 336173,
+        "video": null,
+        "first_release_date": "1978",
+        "artist_credit": [
+            {
+                "name": "CAN",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": [
+            "DEX170723009"
+        ],
+        "score": 82,
+        "artist_credit_id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "3d95def7-2a21-4578-b52d-c4129d3e3214",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "49133819-6d31-44e4-8b9a-18ac48c680c2",
+                    "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Soundtrack"
+                    ],
+                    "secondary-type-ids": [
+                        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+                    ]
+                },
+                "date": "2013",
+                "country": "XE",
+                "release-events": [
+                    {
+                        "date": "2013",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 17,
+                "media": [
+                    {
+                        "id": "85a6ef4d-2683-4c3e-b4d3-b4e5c0e8268e",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "ee02b7ca-8e65-41b8-a195-227520ec9444",
+                                "number": "11",
+                                "title": "Halleluwah",
+                                "length": 336000
+                            }
+                        ],
+                        "track-count": 17,
+                        "track-offset": 10
+                    }
+                ]
+            },
+            {
+                "id": "61c1186f-f2e1-4947-b1f2-33996788951e",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Cannibalism",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "3a591d03-048d-474a-98cc-a05431ac5dc1",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Cannibalism",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1978",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1978",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 14,
+                "media": [
+                    {
+                        "id": "51675805-11f3-36dd-9b4d-fa60a55b3340",
+                        "position": 1,
+                        "format": "12\" Vinyl",
+                        "track": [
+                            {
+                                "id": "8fb139fe-700b-4eba-8ff6-9b0b6622033f",
+                                "number": "C2",
+                                "title": "Halleluwah",
+                                "length": 339000
+                            }
+                        ],
+                        "track-count": 14,
+                        "track-offset": 10
+                    }
+                ]
+            },
+            {
+                "id": "7dfe3895-aa55-4931-8766-8cb5ae48e49b",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 2,
+                "title": "Cannibalism 1 & 2",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "6ae005d9-9ccc-4cca-bf9c-e29089880148",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Cannibalism 1 & 2",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1997-05-28",
+                "country": "JP",
+                "release-events": [
+                    {
+                        "date": "1997-05-28",
+                        "area": {
+                            "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+                            "name": "Japan",
+                            "sort-name": "Japan",
+                            "iso-3166-1-codes": [
+                                "JP"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 34,
+                "media": [
+                    {
+                        "id": "8877212e-b33e-362d-a3db-76ecf1b8c725",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "db8c8cf2-8f70-4d64-a12b-9004df9f3a20",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 336133
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            },
+            {
+                "id": "e6187be5-7584-4965-80f4-5f57376cf030",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 2,
+                "title": "Anthology",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "6d83079a-ecdc-3ce6-8081-7d810e3e0c64",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Anthology: 25 Years",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "track-count": 29,
+                "media": [
+                    {
+                        "id": "2779cc71-f5c7-303b-8830-b1c642e8186c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "d1cde785-042e-40eb-bcdf-e698d1a4e525",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 337333
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            },
+            {
+                "id": "0a939f24-e439-4ad1-ad4f-e4e511212795",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "49133819-6d31-44e4-8b9a-18ac48c680c2",
+                    "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Soundtrack"
+                    ],
+                    "secondary-type-ids": [
+                        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+                    ]
+                },
+                "date": "2013-06-11",
+                "country": "XW",
+                "release-events": [
+                    {
+                        "date": "2013-06-11",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 17,
+                "media": [
+                    {
+                        "id": "17ec693b-d169-3a9a-bbb8-6c9666c964ea",
+                        "position": 1,
+                        "format": "Digital Media",
+                        "track": [
+                            {
+                                "id": "baab7664-753b-4aa1-b6e6-3992fdccd169",
+                                "number": "11",
+                                "title": "Halleluwah",
+                                "length": 336000
+                            }
+                        ],
+                        "track-count": 17,
+                        "track-offset": 10
+                    }
+                ]
+            },
+            {
+                "id": "3fc3ee97-9072-4885-bccd-34201b5e9b59",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "49133819-6d31-44e4-8b9a-18ac48c680c2",
+                    "type-id": "22a628ad-c082-3c4f-b1b6-d41665107b88",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "The Bling Ring: Original Motion Picture Soundtrack",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Soundtrack"
+                    ],
+                    "secondary-type-ids": [
+                        "22a628ad-c082-3c4f-b1b6-d41665107b88"
+                    ]
+                },
+                "date": "2013",
+                "country": "US",
+                "release-events": [
+                    {
+                        "date": "2013",
+                        "area": {
+                            "id": "489ce91b-6658-3307-9877-795b68554c98",
+                            "name": "United States",
+                            "sort-name": "United States",
+                            "iso-3166-1-codes": [
+                                "US"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 17,
+                "media": [
+                    {
+                        "id": "46bcf2b3-68bb-3d0b-9ea2-177922d3495d",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "d43ae0d3-68bd-46d1-98f6-fb7f635e30b2",
+                                "number": "11",
+                                "title": "Halleluwah",
+                                "length": 336000
+                            }
+                        ],
+                        "track-count": 17,
+                        "track-offset": 10
+                    }
+                ]
+            },
+            {
+                "id": "b23f38c1-9583-46f6-8e8e-f7dc6dc4ddd2",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 2,
+                "title": "Anthology: 25 Years",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "6d83079a-ecdc-3ce6-8081-7d810e3e0c64",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Anthology: 25 Years",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "2007-11-05",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "2007-11-05",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 29,
+                "media": [
+                    {
+                        "id": "c280ecb7-3df0-3bc6-9e7e-a722c75ed39f",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "0a8148ff-fe83-3642-a2b7-cc007f7b916c",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 336173
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            },
+            {
+                "id": "5d385b91-1367-3f3b-bdb5-e02644d8b030",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 2,
+                "title": "Anthology: 25 Years",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "6d83079a-ecdc-3ce6-8081-7d810e3e0c64",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Anthology: 25 Years",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1994",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1994",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 29,
+                "media": [
+                    {
+                        "id": "00e463ef-5bdf-332f-9e00-569222053d36",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "1e9b5b01-2877-3dde-8c85-f4e34f6eaffb",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 336173
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            },
+            {
+                "id": "792e00a8-a0fd-466d-a762-f4a74a38eb54",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 1,
+                "title": "Cannibalism 1",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "199c9c3e-5d83-32c7-a8f4-c82ffab0acd1",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Cannibalism 1",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1989-07-01",
+                "country": "DE",
+                "release-events": [
+                    {
+                        "date": "1989-07-01",
+                        "area": {
+                            "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+                            "name": "Germany",
+                            "sort-name": "Germany",
+                            "iso-3166-1-codes": [
+                                "DE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 12,
+                "media": [
+                    {
+                        "id": "55e08c8d-4836-37c9-9258-3c3e0c885432",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "f76435e4-8cb8-3873-b9a1-a89dea23b137",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 336173
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            },
+            {
+                "id": "b0b277c5-5d44-4402-8cba-781cfdfc67cb",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "b3dacef5-cb25-39a1-ada9-6f42dc6318d6",
+                "count": 2,
+                "title": "Anthology: 25 Years",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "CAN",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "6d83079a-ecdc-3ce6-8081-7d810e3e0c64",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Anthology: 25 Years",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "2014-01-31",
+                "country": "XE",
+                "release-events": [
+                    {
+                        "date": "2014-01-31",
+                        "area": {
+                            "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+                            "name": "Europe",
+                            "sort-name": "Europe",
+                            "iso-3166-1-codes": [
+                                "XE"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 29,
+                "media": [
+                    {
+                        "id": "c9e97d33-db24-3f15-a2b3-ce9ad7e8e67d",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "b3fd787c-352c-4d45-8102-1a0d7fa156d1",
+                                "number": "9",
+                                "title": "Halleluwah",
+                                "length": 336173
+                            }
+                        ],
+                        "track-count": 12,
+                        "track-offset": 8
+                    }
+                ]
+            }
+        ],
+        "tags": [
+            {
+                "name": "rock",
+                "count": 2
+            },
+            {
+                "name": "electronic",
+                "count": 1
+            },
+            {
+                "name": "progressive rock",
+                "count": 2
+            },
+            {
+                "name": "krautrock",
+                "count": 2
+            },
+            {
+                "name": "experimental",
+                "count": 1
+            },
+            {
+                "name": "psychedelic rock",
+                "count": 2
+            }
+        ],
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "fc30951b-bcc3-4dd6-9f0f-260679d04c03",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 334600,
+        "video": null,
+        "first_release_date": "1997",
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "47094d75-e23a-4792-8ae5-ecb68f09593b",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "Outafocus Volume One Come Along And Mistreat Yourself!!",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "77f8d5a4-f57e-44f4-91e4-06419f232cd6",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Outalocus, Vol 1: Come Along and Mistreat Yourself!!",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "1997",
+                "country": "GB",
+                "release-events": [
+                    {
+                        "date": "1997",
+                        "area": {
+                            "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+                            "name": "United Kingdom",
+                            "sort-name": "United Kingdom",
+                            "iso-3166-1-codes": [
+                                "GB"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 15,
+                "media": [
+                    {
+                        "id": "02e1439d-fef6-3076-88a1-c4ee60f8cf4c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "aac6a11b-a14f-419a-a4c5-1f3a449f78a0",
+                                "number": "10",
+                                "title": "Halleluwah",
+                                "length": 334600
+                            }
+                        ],
+                        "track-count": 15,
+                        "track-offset": 9
+                    }
+                ]
+            },
+            {
+                "id": "0b160f5e-0d52-4a8a-9433-66fe7e755b22",
+                "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+                "artist-credit-id": "949a7fd5-fe73-3e8f-922e-01ff4ca958f7",
+                "count": 1,
+                "title": "Outalocus, Vol 1: Come Along and Mistreat Yourself!!",
+                "status": "Official",
+                "artist-credit": [
+                    {
+                        "name": "Various Artists",
+                        "artist": {
+                            "id": "89ad4ac3-39f7-470e-963a-56509c546377",
+                            "name": "Various Artists",
+                            "sort-name": "Various Artists",
+                            "disambiguation": "add compilations to this artist"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "77f8d5a4-f57e-44f4-91e4-06419f232cd6",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Outalocus, Vol 1: Come Along and Mistreat Yourself!!",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "track-count": 15,
+                "media": [
+                    {
+                        "id": "37893e3f-2902-3637-9931-e5686e3c768c",
+                        "position": 1,
+                        "format": "CD",
+                        "track": [
+                            {
+                                "id": "3d5e672d-666d-4f70-810c-4bb692f495e4",
+                                "number": "10",
+                                "title": "Halleluwah",
+                                "length": 334600
+                            }
+                        ],
+                        "track-count": 15,
+                        "track-offset": 9
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "7626f4dc-4854-4250-8ab3-a2c045da58d1",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 575880,
+        "video": null,
+        "first_release_date": "2004",
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "f4c6f998-06cf-40c3-a65f-c56589fc7c45",
+                "status-id": "518ffc83-5cde-34df-8627-81bff5093d92",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "5.1 Promo Compilation",
+                "status": "Promotion",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "f9cf461c-323d-4a95-b606-d7298f197ba1",
+                    "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "5.1 Promo Compilation",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Compilation"
+                    ],
+                    "secondary-type-ids": [
+                        "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+                    ]
+                },
+                "date": "2004",
+                "country": "XW",
+                "release-events": [
+                    {
+                        "date": "2004",
+                        "area": {
+                            "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+                            "name": "[Worldwide]",
+                            "sort-name": "[Worldwide]",
+                            "iso-3166-1-codes": [
+                                "XW"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 13,
+                "media": [
+                    {
+                        "id": "d2d36e5c-0869-3b6a-8bc8-bfdbf218eb33",
+                        "position": 1,
+                        "format": "SACD (multichannel)",
+                        "track": [
+                            {
+                                "id": "e14c94b5-ed33-4ecc-b169-242b077dd55e",
+                                "number": "7",
+                                "title": "Halleluwah",
+                                "length": 575880
+                            }
+                        ],
+                        "track-count": 13,
+                        "track-offset": 6
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
+    },
+    {
+        "id": "93b124f1-c955-4921-9ecb-189ea9fe754a",
+        "title": "Halleluwah",
+        "disambiguation": "",
+        "length": 652000,
+        "video": null,
+        "first_release_date": null,
+        "artist_credit": [
+            {
+                "name": "Can",
+                "artist": {
+                    "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                    "name": "Can",
+                    "sort_name": "Can",
+                    "disambiguation": "German rock band",
+                    "type": null,
+                    "type_id": null,
+                    "country": null,
+                    "aliases": [
+                        {
+                            "name": "\u30ab\u30f3",
+                            "sort_name": "\u30ab\u30f3",
+                            "type": null,
+                            "type_id": null,
+                            "locale": null,
+                            "primary": null,
+                            "begin": null,
+                            "end": null,
+                            "ended": null,
+                            "begin_date": null,
+                            "end_date": null
+                        }
+                    ],
+                    "tags": null,
+                    "genres": null
+                },
+                "joinphrase": ""
+            }
+        ],
+        "isrcs": null,
+        "score": 82,
+        "artist_credit_id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+        "aliases": null,
+        "releases": [
+            {
+                "id": "65a733f7-f1ba-4b8c-a955-ef3b61d8cfeb",
+                "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+                "artist-credit-id": "1ba1c2fa-aa82-3e3e-b228-bab3890a918e",
+                "count": 1,
+                "title": "Cologne, WDR Funkhaus, Gro\u00dfer Sendesaal 24.06.1972",
+                "status": "Bootleg",
+                "artist-credit": [
+                    {
+                        "name": "Can",
+                        "artist": {
+                            "id": "13501c7d-d181-45ba-af52-5f101d8516a0",
+                            "name": "Can",
+                            "sort-name": "Can",
+                            "disambiguation": "German rock band"
+                        }
+                    }
+                ],
+                "release-group": {
+                    "id": "c200de24-e384-4b65-9900-4b1c6b62a190",
+                    "type-id": "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0",
+                    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+                    "title": "Cologne, WDR Funkhaus, Gro\u00dfer Sendesaal 24.06.1972",
+                    "primary-type": "Album",
+                    "secondary-types": [
+                        "Live"
+                    ],
+                    "secondary-type-ids": [
+                        "6fd474e2-6b58-3102-9d17-d6f7eb7da0a0"
+                    ]
+                },
+                "date": "",
+                "country": "YU",
+                "release-events": [
+                    {
+                        "date": "",
+                        "area": {
+                            "id": "885dce63-c211-3033-8cf7-46cb82d440c7",
+                            "name": "Yugoslavia",
+                            "sort-name": "Yugoslavia",
+                            "iso-3166-1-codes": [
+                                "YU"
+                            ]
+                        }
+                    }
+                ],
+                "track-count": 4,
+                "media": [
+                    {
+                        "id": "bc841304-2758-3cf1-903b-96e08c4c070b",
+                        "position": 1,
+                        "format": "CD-R",
+                        "track": [
+                            {
+                                "id": "926a56a3-9d36-4286-a5ba-aae3e9a75121",
+                                "number": "4",
+                                "title": "Halleluwah",
+                                "length": 652000
+                            }
+                        ],
+                        "track-count": 4,
+                        "track-offset": 3
+                    }
+                ]
+            }
+        ],
+        "tags": null,
+        "genres": null,
+        "rating": null,
+        "annotation": null
     }
 ]

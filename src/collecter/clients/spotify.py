@@ -73,6 +73,11 @@ def track_template(track: dict) -> dict:
 def album_template(album: dict) -> dict:
     slim = "artists" not in album
 
+    # upc = None
+    #
+    # if ext_ids := album.get("external_ids"):
+    #     upc = ext_ids.get("upc")
+
     return {
         "id": album["id"],
         "name": album["name"],
@@ -85,6 +90,7 @@ def album_template(album: dict) -> dict:
         else {
             "artists": [artist_template(a) for a in album["artists"]],
             "tracks": [track_template(t) for t in album["tracks"]["items"]],
+            # "upc": upc,
         }
     )
 
