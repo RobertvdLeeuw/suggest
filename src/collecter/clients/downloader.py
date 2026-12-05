@@ -1,22 +1,60 @@
+from datetime import timedelta
+from datetime.datetime import fromtimestamp, now
+from pathlib import Path
 
-def _get_client():
+from spotdl import Spotdl
 
-
-
-async def search(self, spotify_id: str) -> dict | None:
-    songs = await _get_client().search, [f"https://open.spotify.com/track/{spotify_id}"]
-
-    if not songs:
-        return None
-
-    song = songs[0]
-    return {"spotify_id": spotify_id, "name": song.name, "artist": song.artist, "song": song}
+_client = None
 
 
-async def download(self, candidate: dict) -> Path:
-    _, file_path = await _get_client().download(candidate["song"])
+def start(client: Spotify):
+    spotdl = Spotdl(spotify_client=spotify_client,
+                    downloader_settings=DownloaderOptions(format="wav",
+                                                          simple_tui=True,
+                                                          print_download_errors=False,
+                                                          output=DOWNLOAD_LOC),
 
-    if not file_path or not Path(file_path).exists():
-        raise DownloaderError(f"Download failed or file not found: {file_path}")
+DOWNLOAD_LOC = Path("./downloads")
+DOWNLOAD_LOC = Path("./downloading")
+MAX_FILE_AGE = timedelta(days=1)
 
-    return Path(file_path)
+
+def _get_client(): pass
+
+
+
+
+
+def download(embedder_name: str, spotify_id: str) -> str | None:
+    matches = list(DOWNLOAD_LOC.glob(f"**/{spotify_id}.*"))
+    match = matches[0] if matches else None
+
+    if match:
+        destination_filepath = DOWNLOAD_LOC / embedder_name / match.name
+        match.hardlink_to(destination_filepath)
+        return str(destination_filepath)
+
+    matches = _get_client().search([f"https://open.spotify.com/track/{spotify_id}"])
+    match = matches[0] if matches else None
+
+    if not match: return None
+
+    _, filepath = spotdl.download(match)
+
+    assert filepath and filepath.exists(), f"Downloaded song under '{filepath}' but file not found"
+    filepath.rename(DOWNLOAD_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}")
+
+    return str(filepath)
+
+
+def discard_old():
+    """Removes song files over a day old, as a catch-all for any desyncs"""
+
+    for file in DOWNLOAD_LOC.glob("**/*"):
+        if file.is_dir():
+            continue
+
+        if fromtimestamp(file.stat().st_mtime) > now() - MAX_FILE_AGE:
+            continue
+
+        file.unlink()

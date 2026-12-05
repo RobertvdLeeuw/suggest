@@ -41,7 +41,7 @@ db = [
     "pgvector>=0.4.1",
 ]
 collecter = [
-    "spotdl-lean>=4.2.12",
+    "spotdl>=4.6.0",
     "musicbrainzpy",
     "httpx>=0.28.1",
     "async-spotify>=0.4.4",
@@ -69,7 +69,6 @@ frontend = [
 torch = [
   { index = "pytorch-cpu" },
 ]
-spotdl-lean = { git = "https://github.com/RobertvdLeeuw/spotdl-lean.git" }
 jukemirlib = { git = "https://github.com/rodrigo-castellon/jukemirlib.git" }
 musicbrainzpy = { git = "https://github.com/zas/musicbrainzpy.git" }
 # tensorflow-rocm = { url = "https://repo.radeon.com/rocm/manylinux/rocm-rel-6.3.3/tensorflow_rocm-2.16.2-cp312-cp312-manylinux_2_28_x86_64.whl" }

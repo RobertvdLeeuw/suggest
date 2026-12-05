@@ -228,7 +228,7 @@
                       fileset = lib.fileset.unions [
                         (old.src + "/pyproject.toml")
                         (old.src + "/src")
-                        (old.src + "/tests")
+                        # (old.src + "/tests")
                       ];
                     };
 
