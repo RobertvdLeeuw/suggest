@@ -124,6 +124,9 @@ async def get_playlist_tracks(client: SpotifyApiClient, playlist_id: str) -> lis
     return [track_template(track) async for page in pages for track in page]
 
 
+# TODO: Make all these yield for batch processing
+
+
 async def get_user_playlists(client: SpotifyApiClient) -> list[str]:
     playlists = _get_paginated_results(partial(client.playlists.current_get_all))
 

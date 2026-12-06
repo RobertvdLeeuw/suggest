@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import AsyncExitStack
 from datetime import timedelta
 from datetime.datetime import fromtimestamp, now
@@ -5,6 +6,7 @@ from pathlib import Path
 
 import spotdl.download.downloader as dl_mod
 from spotdl import Spotdl
+from spotdl.types.options import DownloaderOptions
 
 # So we don't need to pass genres to avoid the spotify API hit (see _prepopulate_song)
 dl_mod.embed_metadata = lambda *a, **kw: None
@@ -60,13 +62,15 @@ async def start(email: str | None = None) -> MusicBrainzClient:
     _stack = AsyncExitStack()
     _spotdl_client = await _stack.enter_async_context(
         Spotdl(
+            client_id=get_secret("spotify/client/id"),
+            client_secret=get_secret("spotify/client/secret"),
             spotify_client=_spotipy_client,
             downloader_settings=DownloaderOptions(
                 format="wav",
+                output=str(DOWNLOADING_LOC / "{track-id}.{output-ext}"),
                 simple_tui=True,
                 print_download_errors=False,
                 overwrite="force",
-                output=DOWNLOADING_LOC,
             ),
         )
     )
@@ -80,7 +84,7 @@ async def stop() -> None:
     _stack = _spotdl_client = _spotipy_client = None
 
 
-def _get_client() -> MusicBrainzClient:
+def _get_client() -> Spotdl:
     assert _spotdl_client is not None, "SpotDl client not initialized yet."
     return _spotdl_client
 
@@ -121,21 +125,59 @@ def _prepopulate_song(
     )
 
 
-def download(embedder_name: str, spotify_id: str) -> str | None:
-    matches = list(DOWNLOAD_LOC.glob(f"**/{spotify_id}.*"))
-    match = matches[0] if matches else None
+async def _get_or_await_existing(embedder_name: str, spotify_id: str) -> Path | None:
+    def copy_songfile_if_existing() -> Path | None:
+        # If already downloaded for other embedder, hardlink and return
 
-    if match:
-        destination_filepath = DOWNLOAD_LOC / embedder_name / match.name
-        match.hardlink_to(destination_filepath)
-        return str(destination_filepath)
+        matches = list(DOWNLOAD_DONE_LOC.glob(f"**/{spotify_id}.*"))
+        match = matches[0] if matches else None
 
-    _, filepath = await spotdl.downloader.pool_download(_prepopulate_song())
+        if match:
+            destination_filepath = DOWNLOAD_DONE_LOC / embedder_name / match.name
+            match.hardlink_to(destination_filepath)
+            return destination_filepath
+
+    if copy := copy_songfile_if_existing():
+        return copy
+
+    marker_path = DOWNLOADING_LOC / f"{spotify_id}.marker"
+    if not marker_path.exists():
+        return None
+
+    while marker_path.exists():
+        await asyncio.sleep(5)
+
+        if copy := copy_songfile_if_existing():
+            return copy
+
+
+async def download(embedder_name: str, spotify_id: str, song_info: dict) -> Path | None:
+    if match := await _get_or_await_existing(embedder_name, spotify_id):
+        return match
+
+    (DOWNLOADING_LOC / f"{spotify_id}.marker").touch()
+
+    _, filepath = await _get_client().downloader.pool_download(
+        _prepopulate_song(song_id=spotify_id, **song_info)
+    )
 
     assert filepath and filepath.exists(), f"Downloaded song under '{filepath}' but file not found"
-    filepath.rename(DOWNLOAD_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}")
+    filepath.rename(DOWNLOAD_DONE_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}")
 
-    return str(filepath)
+    (DOWNLOADING_LOC / f"{spotify_id}.marker").unlink()
+
+    return filepath
+
+
+def get_song_to_embed(embedder: str) -> Path | None:
+    files = list((DOWNLOAD_DONE_LOC / embedder).iterdir())
+
+    if not files:
+        return None
+
+    oldest = min(files, key=lambda file: file.stat().st_mtime)
+
+    return oldest
 
 
 def discard_old():

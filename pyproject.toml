@@ -22,6 +22,7 @@ dependencies = [
     "psycopg[binary]>=3.2.9",
     "alembic>=1.16.5",
     "sopsy>=1.3.0",
+    "spotdl>=4.6.0",
 ]
 
 [project.optional-dependencies]

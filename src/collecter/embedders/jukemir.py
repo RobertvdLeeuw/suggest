@@ -5,6 +5,8 @@ MODEL_LAYER = 36
 
 NAME = "jukemir"
 
+# TODO: RESOLVE CONFLICT BETWEEN OPENAI JUKEBOX AND SPOTDL JUKEBOX
+
 
 def embed(filepath: str, song_id: str):
     import jukemirlib

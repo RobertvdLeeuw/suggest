@@ -13,10 +13,17 @@ def _embed_track():
 
 def _get_track():
     # Look for already downloaded for other embedder, but not embedded by this one yet - saves a download
+    already_downloaded = ()
+
+    matches_downloaded = list(filter(lambda x: x.isfile(), DOWNLOAD_DONE_LOC.glob(f"**/*")))
+    # Query DB for those
+
+    matches_downloading = list(filter(lambda x: x.isfile(), DOWNLOAD_DONE_LOC.glob(f"**/*")))
+    # Query DB for those
+
+    # Query DB for any N unembedded
 
     # listenbrainz
-
-    pass
 
 def embed_loop(embedder_name: str, embed_func: Callable):
     while True:
