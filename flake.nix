@@ -78,7 +78,10 @@
         });
         jukebox = prev.jukebox.overrideAttrs (old: {
           nativeBuildInputs =
-            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
+            (old.nativeBuildInputs or [ ])
+            ++ final.resolveBuildSystem {
+              setuptools = [ ];
+            };
         });
         wget = prev.wget.overrideAttrs (old: {
           nativeBuildInputs =
@@ -112,6 +115,14 @@
             };
         });
 
+        async-spotify = prev.async-spotify.overrideAttrs (old: {
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
+        });
+
+        musicbrainzpy = prev.musicbrainzpy.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { hatchling = [ ]; };
+        });
         spotdl-lean = prev.spotdl-lean.overrideAttrs (old: {
           nativeBuildInputs =
             (old.nativeBuildInputs or [ ])
@@ -120,15 +131,6 @@
               setuptools = [ ];
               wheel = [ ];
             };
-        });
-
-        async-spotify = prev.async-spotify.overrideAttrs (old: {
-          nativeBuildInputs =
-            (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; };
-        });
-
-        musicbrainzpy = prev.musicbrainzpy.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { hatchling = [ ]; };
         });
       };
 

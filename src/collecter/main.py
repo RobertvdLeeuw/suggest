@@ -12,6 +12,8 @@ def _embed_track():
     pass
 
 def _get_track():
+    # Look for already downloaded for other embedder, but not embedded by this one yet - saves a download
+
     # listenbrainz
 
     pass

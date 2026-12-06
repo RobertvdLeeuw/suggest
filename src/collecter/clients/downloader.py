@@ -1,28 +1,124 @@
+from contextlib import AsyncExitStack
 from datetime import timedelta
 from datetime.datetime import fromtimestamp, now
 from pathlib import Path
 
+import spotdl.download.downloader as dl_mod
 from spotdl import Spotdl
 
-_client = None
+# So we don't need to pass genres to avoid the spotify API hit (see _prepopulate_song)
+dl_mod.embed_metadata = lambda *a, **kw: None
 
+from spotdl.types.song import Song
+from spotipy import Spotify
+from spotipy.cache_handler import MemoryCacheHandler
+from spotipy.oauth2 import SpotifyOAuth
 
-def start(client: Spotify):
-    spotdl = Spotdl(spotify_client=spotify_client,
-                    downloader_settings=DownloaderOptions(format="wav",
-                                                          simple_tui=True,
-                                                          print_download_errors=False,
-                                                          output=DOWNLOAD_LOC),
+from collecter.clients.spotify import REDIRECT_URL, SCOPES
+from collecter.clients.utils import get_secret
 
-DOWNLOAD_LOC = Path("./downloads")
-DOWNLOAD_LOC = Path("./downloading")
+DOWNLOADING_LOC = Path("./data/downloading")
+DOWNLOAD_DONE_LOC = Path("./data/downloaded")
 MAX_FILE_AGE = timedelta(days=1)
 
+_stack: AsyncExitStack | None = None
+_spotipy_client: Spotify | None = None
+_spotdl_client: Spotdl | None = None
 
-def _get_client(): pass
+
+async def start(email: str | None = None) -> MusicBrainzClient:
+    global _stack, _spotipy_client, _spotdl_client
+
+    if _spotdl_client is not None:
+        return _spotdl_client
+
+    token_info = {
+        "access_token": get_secret("spotify/tokens/access"),
+        "token_type": "Bearer",
+        "expires_in": 3600,
+        "scope": SCOPES,
+        # Set expires_at to 0 if you don't know when the access token expires.
+        # Spotipy will automatically use the refresh_token to fetch a fresh one on the first call.
+        "expires_at": 0,
+        "refresh_token": get_secret("spotify/tokens/refesh"),
+    }
+
+    cache_handler = MemoryCacheHandler()
+    cache_handler.save_token_to_cache(token_info)
+
+    _spotipy_client = Spotify(
+        auth_manager=SpotifyOAuth(
+            client_id=get_secret("spotify/client/id"),
+            client_secret=get_secret("spotify/client/secret"),
+            scope=SCOPES,
+            redirect_uri=REDIRECT_URL,
+            cache_handler=cache_handler,
+            open_browser=False,
+        )
+    )
+
+    _stack = AsyncExitStack()
+    _spotdl_client = await _stack.enter_async_context(
+        Spotdl(
+            spotify_client=_spotipy_client,
+            downloader_settings=DownloaderOptions(
+                format="wav",
+                simple_tui=True,
+                print_download_errors=False,
+                overwrite="force",
+                output=DOWNLOADING_LOC,
+            ),
+        )
+    )
+    return _spotdl_client
 
 
+async def stop() -> None:
+    global _stack, _spotdl_client, _spotipy_client
+    if _stack is not None:
+        await _stack.aclose()
+    _stack = _spotdl_client = _spotipy_client = None
 
+
+def _get_client() -> MusicBrainzClient:
+    assert _spotdl_client is not None, "SpotDl client not initialized yet."
+    return _spotdl_client
+
+
+def _prepopulate_song(
+    song_id: str,
+    name: str,
+    artists: list[str],
+    duration: int,
+    isrc: str | None = None,
+) -> Song:
+    """Thin Song from DB fields. Dummies for the rest so spotDL skips reinit_song."""
+    return Song.from_missing_data(
+        # real data (used by matching)
+        name=name,
+        artists=artists,
+        artist=artists[0],
+        duration=duration,  # seconds
+        song_id=song_id,
+        url=f"https://open.spotify.com/track/{song_id}",
+        isrc=isrc or "",
+        # non-None dummies: these six only exist to dodge the reinit_song check
+        genres=[],
+        disc_count=0,
+        tracks_count=0,
+        track_number=0,
+        album_id="",
+        album_artist="",
+        # dummies for the tag writer (embed_wav_file)
+        album_name="",
+        disc_number=0,
+        year=0,
+        date="",
+        publisher="",
+        # stay None: skips the cover download and the copyright tag
+        copyright_text=None,
+        cover_url=None,
+    )
 
 
 def download(embedder_name: str, spotify_id: str) -> str | None:
@@ -34,12 +130,7 @@ def download(embedder_name: str, spotify_id: str) -> str | None:
         match.hardlink_to(destination_filepath)
         return str(destination_filepath)
 
-    matches = _get_client().search([f"https://open.spotify.com/track/{spotify_id}"])
-    match = matches[0] if matches else None
-
-    if not match: return None
-
-    _, filepath = spotdl.download(match)
+    _, filepath = await spotdl.downloader.pool_download(_prepopulate_song())
 
     assert filepath and filepath.exists(), f"Downloaded song under '{filepath}' but file not found"
     filepath.rename(DOWNLOAD_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}")
@@ -50,11 +141,11 @@ def download(embedder_name: str, spotify_id: str) -> str | None:
 def discard_old():
     """Removes song files over a day old, as a catch-all for any desyncs"""
 
-    for file in DOWNLOAD_LOC.glob("**/*"):
+    for file in DOWNLOADING_LOC.glob("**/*"):
         if file.is_dir():
             continue
 
         if fromtimestamp(file.stat().st_mtime) > now() - MAX_FILE_AGE:
             continue
 
-        file.unlink()
+        file.unlink(missing_ok=True)

@@ -38,17 +38,19 @@ def _classify(exc: Exception) -> tuple[str, float] | str:
 # retry = partial(with_retry, _classify)
 
 
+SCOPES = [
+    "user-library-read",
+    "playlist-read-private",
+    "playlist-read-collaborative",
+    "user-read-currently-playing",
+    "user-read-playback-state",
+]
+REDIRECT_URL = "http://127.0.0.1:8888/callback"
 auth_flow = AuthorizationCodeFlow(
     application_id=get_secret("spotify/client/id"),
     application_secret=get_secret("spotify/client/secret"),
-    scopes=[
-        "user-library-read",
-        "playlist-read-private",
-        "playlist-read-collaborative",
-        "user-read-currently-playing",
-        "user-read-playback-state",
-    ],
-    redirect_url="http://127.0.0.1:8888/callback",
+    scopes=SCOPES,
+    redirect_url=REDIRECT_URL,
 )
 
 api_client = SpotifyApiClient(auth_flow)

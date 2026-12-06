@@ -1,12 +1,15 @@
 README.md
 pyproject.toml
+src/db.py
 src/logger.py
 src/models.py
+src/collecter/__init__.py
 src/collecter/main.py
+src/collecter/clients/__init__.py
+src/collecter/clients/downloader.py
 src/collecter/clients/listenbrainz.py
 src/collecter/clients/musicbrainz.py
 src/collecter/clients/sp_tokens.py
-src/collecter/clients/spotdl.py
 src/collecter/clients/spotify.py
 src/collecter/clients/utils.py
 src/collecter/embedders/auditus.py
