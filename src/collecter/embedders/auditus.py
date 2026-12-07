@@ -10,7 +10,7 @@ _MODEL = None
 NAME = "auditus"
 
 
-def embed(filepath: str, song_id: str):
+def embed(filepath: str, track_id: str):
     global _MODEL
 
     # LOGGER.debug(f"Starting Auditus embedding for file: {filepath}")
@@ -43,7 +43,7 @@ def embed(filepath: str, song_id: str):
         emb = _MODEL(audio_chunk)
 
         emb = Pooling(pooling="mean")(emb)
-        embeddings.append(EmbeddingAuditus(chunk_id=i, embedding=emb.numpy(), song_id=song_id))
+        embeddings.append(EmbeddingAuditus(chunk_id=i, embedding=emb.numpy(), track_id=track_id))
 
     # LOGGER.info(f"Auditus embedding of '{filepath}' successful.")
     return embeddings

@@ -3,12 +3,14 @@ import json
 import re
 from functools import partial
 from pprint import pprint
-from typing import Callable
+from typing import AsyncIterator, Callable
 
 from async_spotify import SpotifyApiClient
 from async_spotify.authentification import SpotifyAuthorisationToken
 from async_spotify.authentification.authorization_flows import AuthorizationCodeFlow
 from async_spotify.spotify_errors import RateLimitExceeded, SpotifyBaseError
+
+from collecter.types import SpotifyTrackID
 
 from .utils import get_secret
 
@@ -113,7 +115,7 @@ async def _get_paginated_results(func: Callable, offset=0, limit=50):
         offset += limit
 
 
-async def get_playlist_tracks(client: SpotifyApiClient, playlist_id: str) -> list[dict]:
+async def get_playlist_tracks(client: SpotifyApiClient, playlist_id: str) -> AsyncIterator[dict]:
     # TODO: Lots of redundant calls because calls like these already contain album and artist info we need. Look into re-using that.
     query = "next,items(item(type,id,name,duration_ms,external_ids(isrc),album(id,name, release_date,release_date_precision,total_tracks),artists(id,name)))"
 
@@ -121,22 +123,45 @@ async def get_playlist_tracks(client: SpotifyApiClient, playlist_id: str) -> lis
         partial(client.playlists.get_tracks, playlist_id=playlist_id, fields=query)
     )
 
-    return [track_template(track) async for page in pages for track in page]
+    return (track_template(track) async for page in pages for track in page)
 
 
-# TODO: Make all these yield for batch processing
-
-
-async def get_user_playlists(client: SpotifyApiClient) -> list[str]:
+async def get_user_playlists(client: SpotifyApiClient) -> AsyncIterator[str]:
     playlists = _get_paginated_results(partial(client.playlists.current_get_all))
 
-    return [pl["id"] async for pl in playlists]
+    return (pl["id"] async for page in playlists for pl in page)
 
 
-async def get_artist_albums(client: SpotifyApiClient, artist_id: str) -> list[str]:
-    albums = _get_paginated_results(partial(client.playlists.get_tracks, artist_id=artist_id))
+async def get_album_tracks(
+    client: SpotifyApiClient, album_id: str, skip_tracks: list[SpotifyTrackID] = ()
+) -> list[dict]:
+    tracks = _get_paginated_results(
+        partial(client.albums.get_tracks, album_id=album_id),
+    )
 
-    return [album_template(a) async for a in albums]
+    return [track_template(t) async for page in tracks for t in page if t["id"] not in skip_tracks]
+
+
+async def get_artist_tracks(
+    client: SpotifyApiClient,
+    artist_id: str,
+    skip_albums: list[str] = (),
+    skip_tracks: list[SpotifyTrackID] = (),
+) -> AsyncIterator[str]:
+    albums = _get_paginated_results(
+        partial(client.artists.get_album_list, artist_id=artist_id, include_groups="album"),
+        limit=10,
+    )
+
+    # TODO: Deal with remasters and other effectively duplicates
+
+    return (
+        t
+        async for page in albums
+        for a in page
+        if a["id"] not in skip_albums
+        for t in get_album_tracks(client, a["id"], skip_tracks)
+    )
 
 
 async def get_artist(client: SpotifyApiClient, artist_id: str) -> dict:
@@ -158,7 +183,7 @@ async def get_album(client: SpotifyApiClient, album_id: str) -> dict:
     }
 
 
-async def get_track(client: SpotifyApiClient, track_id: str) -> dict:
+async def get_track(client: SpotifyApiClient, track_id: SpotifyTrackID) -> dict:
     response = await client.tracks.get_one(track_id)
 
     return track_template(response)
@@ -177,27 +202,6 @@ async def get_playback_state(client: SpotifyApiClient) -> dict:
     }
 
 
-async def search_track(
-    client: SpotifyApiClient,
-    name: str | None = None,
-    album: str | None = None,
-    artist: str | None = None,
-    isrc: str | None = None,
-) -> dict | None:
-    raise NotImplementedError()
-
-    query = (
-        ""
-        + (f"isrc:{isrc}," if isrc else "")
-        + (f"isrc:{isrc}," if isrc else "")
-        + (f"isrc:{isrc}," if isrc else "")
-        + (f"isrc:{isrc}," if isrc else "")
-    )
-
-    await client.search.start(query, query_type=["track"])
-    return
-
-
 async def test():
     # auth_token: SpotifyAuthorisationToken = await api_client.get_auth_token_with_code(code)
     await api_client.refresh_token(
@@ -210,7 +214,9 @@ async def test():
     # Create a new client
     await api_client.create_new_client(request_limit=1500)
 
-    playlist_tracks = await get_playlist_tracks(api_client, "6SnClIO3EOvQFSulCxVRkv")
+    playlist_tracks = [
+        track async for track in await get_playlist_tracks(api_client, "6SnClIO3EOvQFSulCxVRkv")
+    ]
     pprint(playlist_tracks)
 
     with open("tmp.json", "w") as f:

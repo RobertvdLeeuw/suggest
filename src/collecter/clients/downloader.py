@@ -8,10 +8,12 @@ import spotdl.download.downloader as dl_mod
 from spotdl import Spotdl
 from spotdl.types.options import DownloaderOptions
 
-# So we don't need to pass genres to avoid the spotify API hit (see _prepopulate_song)
+from collecter.types import SpotifyTrackID
+
+# So we don't need to pass genres to avoid the spotify API hit (see _prepopulate_track)
 dl_mod.embed_metadata = lambda *a, **kw: None
 
-from spotdl.types.song import Song
+from spotdl.types.track import Song
 from spotipy import Spotify
 from spotipy.cache_handler import MemoryCacheHandler
 from spotipy.oauth2 import SpotifyOAuth
@@ -22,6 +24,7 @@ from collecter.clients.utils import get_secret
 DOWNLOADING_LOC = Path("./data/downloading")
 DOWNLOAD_DONE_LOC = Path("./data/downloaded")
 MAX_FILE_AGE = timedelta(days=1)
+MAX_FILES_PER_EMBEDDER = 8
 
 _stack: AsyncExitStack | None = None
 _spotipy_client: Spotify | None = None
@@ -89,24 +92,24 @@ def _get_client() -> Spotdl:
     return _spotdl_client
 
 
-def _prepopulate_song(
-    song_id: str,
+def _prepopulate_track(
+    track_id: SpotifyTrackID,
     name: str,
-    artists: list[str],
+    artist_names: list[str],
     duration: int,
     isrc: str | None = None,
 ) -> Song:
-    """Thin Song from DB fields. Dummies for the rest so spotDL skips reinit_song."""
+    """Thin Song from DB fields. Dummies for the rest so spotDL skips reinit_track."""
     return Song.from_missing_data(
         # real data (used by matching)
         name=name,
-        artists=artists,
-        artist=artists[0],
+        artists=artist_names,
+        artist=artist_names[0],
         duration=duration,  # seconds
-        song_id=song_id,
-        url=f"https://open.spotify.com/track/{song_id}",
+        track_id=track_id,
+        url=f"https://open.spotify.com/track/{track_id}",
         isrc=isrc or "",
-        # non-None dummies: these six only exist to dodge the reinit_song check
+        # non-None dummies: these six only exist to dodge the reinit_track check
         genres=[],
         disc_count=0,
         tracks_count=0,
@@ -125,8 +128,8 @@ def _prepopulate_song(
     )
 
 
-async def _get_or_await_existing(embedder_name: str, spotify_id: str) -> Path | None:
-    def copy_songfile_if_existing() -> Path | None:
+async def _get_or_await_existing(embedder_name: str, spotify_id: SpotifyTrackID) -> Path | None:
+    def copy_trackfile_if_existing() -> Path | None:
         # If already downloaded for other embedder, hardlink and return
 
         matches = list(DOWNLOAD_DONE_LOC.glob(f"**/{spotify_id}.*"))
@@ -137,39 +140,45 @@ async def _get_or_await_existing(embedder_name: str, spotify_id: str) -> Path | 
             match.hardlink_to(destination_filepath)
             return destination_filepath
 
-    if copy := copy_songfile_if_existing():
+    if copy := copy_trackfile_if_existing():
         return copy
 
-    marker_path = DOWNLOADING_LOC / f"{spotify_id}.marker"
-    if not marker_path.exists():
+    marker_matches = list(DOWNLOADING_LOC.glob(f"{spotify_id}-*.marker"))
+    marker_path = marker_matches[0] if marker_matches else None
+
+    if not marker_path:
         return None
 
+    (DOWNLOADING_LOC / f"{spotify_id}-{embedder_name}.marker").touch()
     while marker_path.exists():
         await asyncio.sleep(5)
 
-        if copy := copy_songfile_if_existing():
+        if copy := copy_trackfile_if_existing():
+            (DOWNLOADING_LOC / f"{spotify_id}-{embedder_name}.marker").unlink()
             return copy
 
 
-async def download(embedder_name: str, spotify_id: str, song_info: dict) -> Path | None:
+async def download(embedder_name: str, spotify_id: SpotifyTrackID, track_info: dict) -> Path | None:
     if match := await _get_or_await_existing(embedder_name, spotify_id):
         return match
 
-    (DOWNLOADING_LOC / f"{spotify_id}.marker").touch()
+    (DOWNLOADING_LOC / f"{spotify_id}-{embedder_name}.marker").touch()
 
     _, filepath = await _get_client().downloader.pool_download(
-        _prepopulate_song(song_id=spotify_id, **song_info)
+        _prepopulate_track(track_id=spotify_id, **track_info)
     )
 
-    assert filepath and filepath.exists(), f"Downloaded song under '{filepath}' but file not found"
-    filepath.rename(DOWNLOAD_DONE_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}")
+    assert filepath and filepath.exists(), f"Downloaded track under '{filepath}' but file not found"
+    filepath = filepath.rename(
+        DOWNLOAD_DONE_LOC / embedder_name / f"{spotify_id}.{filepath.suffix}"
+    )
 
-    (DOWNLOADING_LOC / f"{spotify_id}.marker").unlink()
+    (DOWNLOADING_LOC / f"{spotify_id}-{embedder_name}.marker").unlink()
 
     return filepath
 
 
-def get_song_to_embed(embedder: str) -> Path | None:
+def get_track_to_embed(embedder: str) -> Path | None:
     files = list((DOWNLOAD_DONE_LOC / embedder).iterdir())
 
     if not files:
@@ -180,10 +189,10 @@ def get_song_to_embed(embedder: str) -> Path | None:
     return oldest
 
 
-def discard_old():
-    """Removes song files over a day old, as a catch-all for any desyncs"""
+def discard_old_downloading():
+    """Removes track files over a day old, as a catch-all for any desyncs"""
 
-    for file in DOWNLOADING_LOC.glob("**/*"):
+    for file in DOWNLOADING_LOC.iterdir():
         if file.is_dir():
             continue
 

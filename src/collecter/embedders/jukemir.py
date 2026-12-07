@@ -8,7 +8,7 @@ NAME = "jukemir"
 # TODO: RESOLVE CONFLICT BETWEEN OPENAI JUKEBOX AND SPOTDL JUKEBOX
 
 
-def embed(filepath: str, song_id: str):
+def embed(filepath: str, track_id: str):
     import jukemirlib
 
     # LOGGER.debug(f"Starting JukeMIR embedding for file: {filepath}")
@@ -27,7 +27,7 @@ def embed(filepath: str, song_id: str):
         audio = jukemirlib.load_audio(filepath, offset=offset, duration=segment_duration)
 
         emb = jukemirlib.extract(audio, layers=[MODEL_LAYER], meanpool=True)[MODEL_LAYER]
-        embeddings.append(EmbeddingJukeMIR(chunk_id=i, embedding=emb, song_id=song_id))
+        embeddings.append(EmbeddingJukeMIR(chunk_id=i, embedding=emb, track_id=track_id))
 
     # LOGGER.info(f"JukeMIR embedding of '{filepath}' successful.")
     return embeddings
