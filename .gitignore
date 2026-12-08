@@ -12,6 +12,7 @@ __marimo__/
 **/music_embed.egg-info/
 **/old/
 
+
 spotify_data_isrc.json
 
 # General
@@ -20,6 +21,7 @@ spotify_data_isrc.json
 # Python stuff
 **/__pycache__/
 .venv/
+.venv
 venv/
 env/
 .python-version

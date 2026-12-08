@@ -5,10 +5,13 @@ from functools import partial
 from pprint import pprint
 
 import httpx
+from numpy import record
 
 from .utils import get_secret, with_retry
 
 LABS_URL = "https://labs.api.listenbrainz.org"
+API_URL = "https://api.listenbrainz.org"
+
 SIMILAR_ARTISTS_ALGORITHM = (
     "session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30"
 )
@@ -116,6 +119,25 @@ async def get_similar_artists(mbid: str, algorithm: str = SIMILAR_ARTISTS_ALGORI
 
     # The seed artist can show up in its own results
     return [similar_artist_template(r) for r in rows if r["artist_mbid"] != mbid]
+
+
+@retry()
+async def get_artist_top_track(mbid: str, k: int = 3) -> dict | None:
+    response = await _get_client().get(f"{API_URL}/1/popularity/top-recordings-for-artist/{mbid}")
+    response.raise_for_status()
+
+    recordings = response.json()
+    if not recordings:
+        return None
+
+    return [
+        {
+            "name": rec["recording_name"],
+            "album": rec["release_name"],
+            "length_ms": rec["length"],
+        }
+        for rec in recordings[:k]
+    ]
 
 
 async def main():

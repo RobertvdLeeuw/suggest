@@ -8,6 +8,8 @@ from typing import Callable
 from musicbrainzpy import MusicBrainzClient
 from rapidfuzz import fuzz
 
+from collecter.clients import spotify
+
 from .utils import get_secret
 
 _stack: AsyncExitStack | None = None
@@ -55,8 +57,16 @@ def tag_genre_template(tag: dict) -> dict:
 
 
 def artist_template(artist: dict) -> dict:
+    spotify_id = [
+        relation["url"]["resource"].replace("https://open.spotify.com/artist/", "")
+        for relation in artist["relations"]
+        if "url" in relation and "https://open.spotify.com/artist/" in relation.get("resource", "")
+    ]
+    spotify_id = spotify_id[0] if spotify_id else None
+
     return {
         "mbid": artist["id"],
+        "spotify_id": spotify_id,
         "name": artist["name"],
         "tags": [tag_genre_template(t) for t in artist["tags"] or []],
         "genre": [tag_genre_template(t) for t in artist["genres"] or []],
@@ -129,7 +139,9 @@ async def search_track(**components) -> dict | None:
 
 
 async def get_artist(mbid: str) -> dict:
-    artist = await _get_client().lookup_typed("artist", mbid, includes=["genres", "tags"])
+    artist = await _get_client().lookup_typed(
+        "artist", mbid, includes=["genres", "tags", "url-rels"]
+    )
 
     return artist_template(artist.model_dump())
 

@@ -21,6 +21,10 @@ def push_album():
     pass
 
 
+def pick_artist() -> str:
+    pass
+
+
 def get_unprocessed_artists():
     pass  # artist ID + already processed albums + already processed tracks from not-fully-processed albums
 
@@ -34,6 +38,10 @@ def push_embeddings():
 
 
 def get_unembedded() -> list[SpotifyTrackID]:
+    pass
+
+
+def filter_unknown_tracks(track_ids: list[SpotifyTrackID]) -> list[SpotifyTrackID]:
     pass
 
 

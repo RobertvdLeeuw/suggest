@@ -2,13 +2,16 @@
 # Pushes to DB
 # Processes new songs
 
+import asyncio
+import json
+
 # Ingest history/playlist
 # Populate DB
-
-
-import asyncio
+from datetime import strptime
 from pathlib import Path
 from typing import Callable
+
+from async_spotify import SpotifyApiClient
 
 from collecter.clients import spotify
 from collecter.clients.downloader import (
@@ -18,7 +21,16 @@ from collecter.clients.downloader import (
     download,
     get_track_to_embed,
 )
-from collecter.db_queries import push_downloading_error, push_embeddings
+from collecter.clients.listenbrainz import get_artist_top_track, get_similar_artists
+from collecter.clients.musicbrainz import get_artist as mb_get_artist
+from collecter.clients.spotify import get_artist as sp_get_artist
+from collecter.clients.spotify import search_track
+from collecter.db_queries import (
+    filter_unknown_tracks,
+    pick_artist,
+    push_downloading_error,
+    push_embeddings,
+)
 from collecter.types import SpotifyTrackID
 
 
@@ -84,8 +96,48 @@ def nudge_downloader(embedder: str):
     ]
 
 
+async def _artist_musicbrainz_to_spotify(client: SpotifyApiClient, artist: dict) -> dict | None:
+    if spotify_id := artist["spotify_id"]:
+        return sp_get_artist(client, spotify_id)
+
+    top_tracks = await get_artist_top_track(artist["mbid"], k=3)
+
+    sp_track_match = None
+    for track in top_tracks:
+        matches = search_track(client, track["isrc"], artist["name"], track["album"], track["name"])
+
+        # TODO: Check match confidence (duration_ms at least)
+    else:
+        return None
+
+    # TODO: This can misalign when multiple artists on album and in different order
+    return sp_get_artist(sp_track_match["spotify_id"])
+
+
+async def _expand_queue():
+    pass
+
+    # Get unprocessed artists
+
+    # If none: listenbrainz similar artists
+    artist_mbid = pick_artist()
+
+    similar = [
+        sim_art | await mb_get_artist(sim_art["mbid"])
+        for sim_art in get_similar_artists(artist_mbid)
+    ]
+
+    similar_spotify = [
+        await _artist_musicbrainz_to_spotify(sim_art["mbid"], sim_art["spotify_id"])
+        for sim_art in similar
+    ]
+
+
 async def scrape_loop():
     pass
+
+    # Get k unprocessed songs
+    # Process them
 
 
 async def embed_loop(embedder: str, embed_func: Callable):
@@ -111,9 +163,32 @@ async def embed_loop(embedder: str, embed_func: Callable):
         nudge_downloader(embedder)
 
 
-def load_history(filepath: Path):
-    assert filepath.exists() and filepath.suffix == "json", (
-        f"Couldn't find a JSON file at '{filepath}'"
-    )
+HISTORY_TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S%z"
 
-    raise NotImplementedError()
+
+def load_history(dir_path: Path):
+    assert dir_path.exists() and dir_path.is_dir(), f"Couldn't find directory at '{dir_path}'"
+
+    for file in dir_path.glob("*.json"):
+        with open(filepath, "r") as f:
+            listens = [
+                {
+                    "listened_at": strptime(l["ts"], HISTORY_TIMESTAMP_FORMAT),
+                    "id": l["spotify_track_uri"].split(":")[-1],
+                    "ms_played": l["ms_played"],
+                    "reason_start": l["reason_start"],
+                    "reason_end": l["reason_end"],
+                    "shuffle": l["shuffle"],
+                    "skipped": l["skipped"],
+                }
+                for l in json.load(f)
+            ]
+
+            tracks = {l["id"] for l in listens}
+
+        # Get all objects whose ID not yet in DB
+        new_tracks = filter_unknown_tracks(tracks)
+
+        # Add new tracks to DB with processed=False
+
+        #

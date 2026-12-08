@@ -77,11 +77,6 @@ def track_template(track: dict) -> dict:
 def album_template(album: dict) -> dict:
     slim = "artists" not in album
 
-    # upc = None
-    #
-    # if ext_ids := album.get("external_ids"):
-    #     upc = ext_ids.get("upc")
-
     return {
         "id": album["id"],
         "name": album["name"],
@@ -200,6 +195,27 @@ async def get_playback_state(client: SpotifyApiClient) -> dict:
         if state["is_playing"] and state["item"]["type"] == "track"
         else None,
     }
+
+
+async def search_track(
+    client: SpotifyApiClient,
+    isrc: str | None = None,
+    artist_name: str | None = None,
+    album_name: str | None = None,
+    track_name: str | None = None,
+    limit: int = 5,
+) -> list[dict] | None:
+    query = (
+        ""
+        + (f" isrc:{isrc} " if isrc else "")
+        + (f" artist:{artist_name} " if artist_name else "")
+        + (f" album:{album_name} " if album_name else "")
+        + (f" track:{track_name} " if track_name else "")
+    )
+
+    matches = await client.search.start(query_type=["track"], query=query, limit=limit)
+
+    return [track_template(track) for track in matches]
 
 
 async def test():
