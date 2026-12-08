@@ -10,7 +10,7 @@ from async_spotify.authentification import SpotifyAuthorisationToken
 from async_spotify.authentification.authorization_flows import AuthorizationCodeFlow
 from async_spotify.spotify_errors import RateLimitExceeded, SpotifyBaseError
 
-from collecter.types import SpotifyTrackID
+from collecter.types import SpotifyAlbumID, SpotifyArtistID, SpotifyPlaylistID, SpotifyTrackID
 
 from .utils import get_secret
 
@@ -89,7 +89,6 @@ def album_template(album: dict) -> dict:
         else {
             "artists": [artist_template(a) for a in album["artists"]],
             "tracks": [track_template(t) for t in album["tracks"]["items"]],
-            # "upc": upc,
         }
     )
 
@@ -104,34 +103,37 @@ def artist_template(artist: dict) -> dict:
 async def _get_paginated_results(func: Callable, offset=0, limit=50):
     while True:
         response = await func(limit=limit, offset=offset)
-        yield [i["item"] for i in response["items"]]
+        # Some endpoints wrap in an extra "item"
+        yield [i.get("item", i) for i in response["items"]]
         if response["next"] is None:
             return
         offset += limit
 
 
-async def get_playlist_tracks(client: SpotifyApiClient, playlist_id: str) -> AsyncIterator[dict]:
+async def get_playlist_tracks(
+    client: SpotifyApiClient, id: SpotifyPlaylistID
+) -> AsyncIterator[dict]:
     # TODO: Lots of redundant calls because calls like these already contain album and artist info we need. Look into re-using that.
     query = "next,items(item(type,id,name,duration_ms,external_ids(isrc),album(id,name, release_date,release_date_precision,total_tracks),artists(id,name)))"
 
     pages = _get_paginated_results(
-        partial(client.playlists.get_tracks, playlist_id=playlist_id, fields=query)
+        partial(client.playlists.get_tracks, playlist_id=id, fields=query)
     )
 
     return (track_template(track) async for page in pages for track in page)
 
 
-async def get_user_playlists(client: SpotifyApiClient) -> AsyncIterator[str]:
+async def get_user_playlists(client: SpotifyApiClient) -> AsyncIterator[SpotifyPlaylistID]:
     playlists = _get_paginated_results(partial(client.playlists.current_get_all))
 
     return (pl["id"] async for page in playlists for pl in page)
 
 
 async def get_album_tracks(
-    client: SpotifyApiClient, album_id: str, skip_tracks: list[SpotifyTrackID] = ()
+    client: SpotifyApiClient, id: SpotifyAlbumID, skip_tracks: list[SpotifyTrackID] = ()
 ) -> list[dict]:
     tracks = _get_paginated_results(
-        partial(client.albums.get_tracks, album_id=album_id),
+        partial(client.albums.get_tracks, album_id=id),
     )
 
     return [track_template(t) async for page in tracks for t in page if t["id"] not in skip_tracks]
@@ -139,12 +141,12 @@ async def get_album_tracks(
 
 async def get_artist_tracks(
     client: SpotifyApiClient,
-    artist_id: str,
+    id: SpotifyArtistID,
     skip_albums: list[str] = (),
     skip_tracks: list[SpotifyTrackID] = (),
 ) -> AsyncIterator[str]:
     albums = _get_paginated_results(
-        partial(client.artists.get_album_list, artist_id=artist_id, include_groups="album"),
+        partial(client.artists.get_album_list, artist_id=id, include_groups="album"),
         limit=10,
     )
 
@@ -159,17 +161,17 @@ async def get_artist_tracks(
     )
 
 
-async def get_artist(client: SpotifyApiClient, artist_id: str) -> dict:
-    response = await client.artists.get_one(artist_id)
+async def get_artist(client: SpotifyApiClient, id: SpotifyArtistID) -> dict:
+    response = await client.artists.get_one(id)
 
     return artist_template(response)
 
 
-async def get_album(client: SpotifyApiClient, album_id: str) -> dict:
-    response = await client.albums.get_one(album_id)
+async def get_album(client: SpotifyApiClient, id: SpotifyAlbumID) -> dict:
+    response = await client.albums.get_one(id)
 
     return {
-        "id": album_id,
+        "id": id,
         "name": response["name"],
         "artists": [a["id"] for a in response["artists"]],
         "release_date": response["release_date"],

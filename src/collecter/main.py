@@ -27,15 +27,18 @@ from collecter.clients.spotify import get_artist as sp_get_artist
 from collecter.clients.spotify import search_track
 from collecter.db_queries import (
     filter_unknown_tracks,
-    pick_artist,
+    get_unprocessed_tracks,
+    pick_artist_to_expand,
     push_downloading_error,
     push_embeddings,
 )
 from collecter.types import SpotifyTrackID
 
 
-def get_tracks_to_download(embedder: str, k: int) -> list[tuple[SpotifyTrackID, dict]]:
-    # Look for already downloaded for other embedder, but not embedded by this one yet - saves a download
+def _get_tracks_to_download(embedder: str, k: int) -> list[tuple[SpotifyTrackID, dict]]:
+    """Returns tracks for an embedder to download."""
+
+    # Look for already download(ed/ing) for other embedder, but not embedded by this one yet - saves a download
     already_downloaded = list(
         filter(
             lambda file: file.is_file() and embedder not in str(file),
@@ -68,35 +71,20 @@ def get_tracks_to_download(embedder: str, k: int) -> list[tuple[SpotifyTrackID, 
 background_tasks = []
 
 
-def fire_and_forget(coro) -> asyncio.Task:
+def _fire_and_forget(coro) -> asyncio.Task:
     task = asyncio.create_task(coro)
     background_tasks.add(task)
     task.add_done_callback(background_tasks.discard)
     return task
 
 
-def nudge_downloader(embedder: str):
-    n_to_download = (
-        MAX_FILES_PER_EMBEDDER
-        - len(list(DOWNLOADING_LOC.glob(f"*-{embedder}.marker")))
-        - len(list((DOWNLOAD_DONE_LOC / embedder).iterdir()))
-    )
-
-    tracks = get_tracks_to_download(embedder, n_to_download)
-
-    if not tracks:
-        # Scrape known artists more first,
-        # then try new artists via listenbrainz
-
-        pass
-
-    [
-        fire_and_forget(download(embedder, spotify_id, track_info))
-        for spotify_id, track_info in tracks
-    ]
+async def _artist_spotify_to_musicbrainz(artist: dict) -> dict | None:
+    pass
 
 
 async def _artist_musicbrainz_to_spotify(client: SpotifyApiClient, artist: dict) -> dict | None:
+    """What do you think, man?"""
+
     if spotify_id := artist["spotify_id"]:
         return sp_get_artist(client, spotify_id)
 
@@ -114,40 +102,89 @@ async def _artist_musicbrainz_to_spotify(client: SpotifyApiClient, artist: dict)
     return sp_get_artist(sp_track_match["spotify_id"])
 
 
+# TODO: This isn't thread-safe, does it have to be?
+_QUEUE_LOCK = asyncio.Lock()
+
+
 async def _expand_queue():
+    """
+    Tries to find more songs of known artists.
+    If none, finds new artists via listenbrainz.
+    """
+
+    if _QUEUE_LOCK.locked():
+        # So we don't ask again while it's still expanding
+        return
+
+    async with _QUEUE_LOCK:
+        # Get unprocessed artists
+
+        # If none: listenbrainz similar artists
+        artist_mbid = pick_artist_to_expand()
+
+        similar = [
+            sim_art | await mb_get_artist(sim_art["mbid"])
+            for sim_art in get_similar_artists(artist_mbid)
+        ]
+
+        similar_spotify = [
+            await _artist_musicbrainz_to_spotify(sim_art["mbid"], sim_art["spotify_id"])
+            for sim_art in similar
+        ]
+
+
+async def _nudge_downloader(embedder: str):
+    """Sends out as many requests to the downloader as needed to fill capacity."""
+
+    n_to_download = (
+        MAX_FILES_PER_EMBEDDER
+        - len(list(DOWNLOADING_LOC.glob(f"*-{embedder}.marker")))
+        - len(list((DOWNLOAD_DONE_LOC / embedder).iterdir()))
+    )
+
+    if not n_to_download:
+        return
+
+    tracks = _get_tracks_to_download(embedder, n_to_download)
+
+    if not tracks:
+        await _expand_queue()
+
+    [
+        _fire_and_forget(download(embedder, spotify_id, track_info))
+        for spotify_id, track_info in tracks
+    ]
+
+
+async def _listen_loop():
+    """Polls playback state and infers + pushes listen chunks, along with any new songs"""
     pass
-
-    # Get unprocessed artists
-
-    # If none: listenbrainz similar artists
-    artist_mbid = pick_artist()
-
-    similar = [
-        sim_art | await mb_get_artist(sim_art["mbid"])
-        for sim_art in get_similar_artists(artist_mbid)
-    ]
-
-    similar_spotify = [
-        await _artist_musicbrainz_to_spotify(sim_art["mbid"], sim_art["spotify_id"])
-        for sim_art in similar
-    ]
 
 
 async def scrape_loop():
-    pass
+    """
+    Fetches unprocessed songs and processes them.
+    If all done, expands the queue.
+    """
+
+    tracks = get_unprocessed_tracks()
+
+    for track in tracks:
+        pass
 
     # Get k unprocessed songs
     # Process them
+    # TODO: If stub turns out to be duplicate, merge into existing
 
 
 async def embed_loop(embedder: str, embed_func: Callable):
-    nudge_downloader(embedder)
+    await _nudge_downloader(embedder)
 
     while True:
         track_file = get_track_to_embed(embedder)
 
         if not track_file:
-            nudge_downloader(embedder)
+            await _nudge_downloader(embedder)
 
         while not track_file:
             await asyncio.sleep(5)
@@ -160,13 +197,15 @@ async def embed_loop(embedder: str, embed_func: Callable):
         push_embeddings(embeddings)
 
         track_file.unlink()
-        nudge_downloader(embedder)
+        await _nudge_downloader(embedder)
 
 
 HISTORY_TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S%z"
 
 
 def load_history(dir_path: Path):
+    """Add listens and (new) songs from history to DB."""
+
     assert dir_path.exists() and dir_path.is_dir(), f"Couldn't find directory at '{dir_path}'"
 
     for file in dir_path.glob("*.json"):

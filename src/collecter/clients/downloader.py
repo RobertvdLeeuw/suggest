@@ -137,7 +137,7 @@ async def _get_or_await_existing(embedder_name: str, spotify_id: SpotifyTrackID)
 
         if match:
             destination_filepath = DOWNLOAD_DONE_LOC / embedder_name / match.name
-            match.hardlink_to(destination_filepath)
+            destination_filepath.hardlink_to(source)
             return destination_filepath
 
     if copy := copy_trackfile_if_existing():

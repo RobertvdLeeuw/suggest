@@ -60,7 +60,8 @@ def artist_template(artist: dict) -> dict:
     spotify_id = [
         relation["url"]["resource"].replace("https://open.spotify.com/artist/", "")
         for relation in artist["relations"]
-        if "url" in relation and "https://open.spotify.com/artist/" in relation.get("resource", "")
+        if "url" in relation
+        and "https://open.spotify.com/artist/" in relation["url"].get("resource", "")
     ]
     spotify_id = spotify_id[0] if spotify_id else None
 
@@ -154,4 +155,5 @@ async def main():
     pprint(await get_artist("13501c7d-d181-45ba-af52-5f101d8516a0"))
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

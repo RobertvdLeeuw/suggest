@@ -1,11 +1,20 @@
 from enum import Enum
 
+# Worth some extra hinting since this is our 'main' API
 SpotifyTrackID = str
+SpotifyAlbumID = str
+SpotifyArtistID = str
+SpotifyPlaylistID = str
 
 
-class StartReason(enum):
-    pass
+class TrackStatus(Enum):
+    pending = "pending"
+    processced = "processed"
 
 
-class StopReason(enum):
-    pass
+class StartStopReason(Enum):
+    selected = "selected"
+    skipped = "skipped"
+    trackdone = "trackdone"
+    restarted = "restarted"
+    unknown = "unknown"
