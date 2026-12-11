@@ -106,7 +106,7 @@ def _prepopulate_track(
         artists=artist_names,
         artist=artist_names[0],
         duration=duration,  # seconds
-        track_id=track_id,
+        song_id=track_id,
         url=f"https://open.spotify.com/track/{track_id}",
         isrc=isrc or "",
         # non-None dummies: these six only exist to dodge the reinit_track check

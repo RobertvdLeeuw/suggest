@@ -4,7 +4,9 @@ src/db.py
 src/logger.py
 src/models.py
 src/collecter/__init__.py
+src/collecter/db_queries.py
 src/collecter/main.py
+src/collecter/types.py
 src/collecter/clients/__init__.py
 src/collecter/clients/downloader.py
 src/collecter/clients/listenbrainz.py

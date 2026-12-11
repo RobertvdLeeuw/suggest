@@ -11,6 +11,9 @@ pytest>=8.4.1
 psycopg[binary]>=3.2.9
 alembic>=1.16.5
 sopsy>=1.3.0
+spotdl>=4.6.0
+loguru>=0.8.0
+dotenv>=0.9.9
 
 [collecter]
 pylast>=5.5.0
@@ -29,6 +32,7 @@ pgvector>=0.4.1
 marimo>=0.13.15
 matplotlib>=3.10.3
 seaborn>=0.13.2
+plotly>=6.1.2
 
 [suggester]
 torch>=2.6.0

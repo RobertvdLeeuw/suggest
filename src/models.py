@@ -3,8 +3,9 @@ from enum import StrEnum
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, UniqueConstraint, text
+from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.ext.asyncio import AsyncEngine
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from collecter.types import StartStopReason, TrackStatus
 
@@ -78,6 +79,18 @@ class Track(Base):
     mb_checked_at: Mapped[datetime | None]
     download_error_at: Mapped[datetime | None]
     download_tries: Mapped[int] = mapped_column(server_default=text("0"))
+
+    artists: Mapped[list["Artist"]] = relationship(
+        secondary="artist_songs", back_populates="songs", lazy="selectin"
+    )
+
+    spotify_ids: Mapped[list["TrackSpotifyID"]] = relationship(
+        back_populates="song", lazy="selectin"
+    )
+
+    @property
+    def isrcs(self) -> set[str]:
+        return {s.isrc for s in self.spotify_ids if s.isrc}
 
 
 class TrackSpotifyID(Base):
@@ -222,6 +235,9 @@ class EmbeddingAuditus(_EmbeddingChunk, Base):
     __tablename__ = "embedding_chunks_auditus"
 
     embedding = mapped_column(Vector(AUDITUS_DIM), nullable=False)
+
+
+Embedding = EmbeddingAuditus | EmbeddingJukeMIR
 
 
 async def create_schema(engine: AsyncEngine) -> None:

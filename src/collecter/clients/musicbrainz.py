@@ -97,12 +97,28 @@ async def _get_paginated_results(func: Callable, offset=0, limit=50):
         offset += limit
 
 
-async def search_track(**components) -> dict | None:
-    assert ("isrc" in components) ^ all(
-        comp in components for comp in ["artist", "album", "track"]
-    ), f"Expected either ISRC or track+album+artist, got {list(components)}"
+    limit: int = 5,
+) -> list[dict]:
+    query = (
+        ""
+        + (f" isrc:{isrc} " if isrc else "")
+        + (f" artist:{artist_name} " if artist_name else "")
+        + (f" album:{album_name} " if album_name else "")
+        + (f" track:{track_name} " if track_name else "")
+    )
 
-    if isrc := components.get("isrc"):
+
+
+async def search_track(
+    isrc: str | None = None,
+    artist_name: str | None = None,
+    album_name: str | None = None,
+    track_name: str | None = None,
+    k: int = 3
+    ) -> list[dict] | None:
+    """Returns top k matches"""
+
+    if isrc:
         matches = await _get_client().lookup_by_isrc(isrc, includes=["tags"])
         return track_template(matches[0].model_dump()) if matches.count else None
 
@@ -112,7 +128,7 @@ async def search_track(**components) -> dict | None:
 
     candidates = await _get_client().search_typed(
         "recording",
-        f"artistname:({fuzzy(components['artist'])}) AND recording:({fuzzy(components['track'])})",
+        f"artistname:({fuzzy(artist_name)}) AND recording:({fuzzy(track_name)})",
         limit=25,
     )
 
@@ -120,23 +136,21 @@ async def search_track(**components) -> dict | None:
         return None
 
     def album_sim(rec):
-        album = components["album"].lower()
+        album = album_name.lower()
 
         sim = max(
             (fuzz.ratio(r.title.lower(), album) for r in rec.releases or []),
             default=0,
         )
 
-        print(
-            f"{rec.id} -> {(sim, len(rec.tags or []) + len(rec.genres or []), rec.disambiguation == '')}"
-        )
+        # print(
+        #     f"{rec.id} -> {(sim, len(rec.tags or []) + len(rec.genres or []), rec.disambiguation == '')}"
+        # )
 
         # Similarity, then richness, then 'original version'
         return sim, len(rec.tags or []) + len(rec.genres or []), rec.disambiguation == ""
 
-    match = max(candidates.items, key=album_sim)
-
-    return track_template(match.model_dump())
+    return sorted(candidates.items, key=album_sim, reverse=True)[:k]
 
 
 async def get_artist(mbid: str) -> dict:

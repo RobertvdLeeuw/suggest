@@ -1,17 +1,12 @@
-# Listen tracker loop
-# Pushes to DB
-# Processes new songs
-
 import asyncio
 import json
-
-# Ingest history/playlist
-# Populate DB
-from datetime import strptime
+from datetime import datetime
+from functools import partial
 from pathlib import Path
 from typing import Callable
 
 from async_spotify import SpotifyApiClient
+from loguru import logger as base_logger
 
 from collecter.clients import spotify
 from collecter.clients.downloader import (
@@ -21,50 +16,84 @@ from collecter.clients.downloader import (
     download,
     get_track_to_embed,
 )
-from collecter.clients.listenbrainz import get_artist_top_track, get_similar_artists
-from collecter.clients.musicbrainz import get_artist as mb_get_artist
-from collecter.clients.spotify import get_artist as sp_get_artist
-from collecter.clients.spotify import search_track
+from collecter.clients.spotify import get_client
 from collecter.db_queries import (
+    already_embedded,
     filter_unknown_tracks,
+    get_track_info,
+    get_unembedded,
     get_unprocessed_tracks,
     pick_artist_to_expand,
     push_downloading_error,
     push_embeddings,
+    push_track,
 )
 from collecter.types import SpotifyTrackID
+from logger import setup
+from models import Track
+from models import TrackSpotifyID as TrackSpotifyID_ORM
+
+logger = base_logger.bind(component="collecter")
 
 
-def _get_tracks_to_download(embedder: str, k: int) -> list[tuple[SpotifyTrackID, dict]]:
-    """Returns tracks for an embedder to download."""
+async def _get_tracks_to_download(embedder: str, k: int) -> list[dict]:
+    """
+    Returns tracks for an embedder to download/use.
+    Checks already downloaded and downloading first to save API calls and throughput.
+    """
 
-    # Look for already download(ed/ing) for other embedder, but not embedded by this one yet - saves a download
-    already_downloaded = list(
-        filter(
-            lambda file: file.is_file() and embedder not in str(file),
-            DOWNLOAD_DONE_LOC.glob(f"**/*"),
-        )
-    )
+    def slim_track_info(track: Track) -> dict:
+        return {
+            "name": track.name,
+            "spotify_id": track.spoify_ids[0],
+            "artists_names": [a.name for a in track.artists],
+            "duration": (track.length_ms or 0) / 1000,
+            "isrc": track.isrcs,
+        }
 
-    if len(already_downloaded) >= k:
-        pass  # Query DB for those
+    async def get_info_filtered(input_list: list[SpotifyTrackID]):
+        info_batch = await asyncio.gather(*map(get_track_info, input_list))
 
-    already_downloading = list(
-        filter(
-            lambda file: file.is_file() and embedder not in file.name,
-            DOWNLOADING_LOC.glob("*.marker"),
-        )
-    )
+        valid_returns = [slim_track_info(info) for info in info_batch if info is not None]
 
-    if len(already_downloaded + already_downloading) >= k:
-        pass  # Query DB for those
+        for missing in [input_list[i] for i in range(k) if info_batch[i] is None]:
+            logger.warning(
+                "Track already downloaded but not found in database",
+                spotify_track_id=missing,
+            )
+            # Think of something to actually handle this situation if it ever pops up
 
-    # Query DB for any N unembedded
+        return valid_returns
 
-    # name: str,
-    # artists: list[str],
-    # duration: int,
-    # isrc: str | None = None,
+    already_downloaded = [
+        file.name
+        for file in DOWNLOAD_DONE_LOC.glob(f"**/*")
+        if file.is_file() and embedder not in str(file)
+    ]
+
+    unembedded: list[SpotifyTrackID] = [
+        track for track in already_downloaded if not await already_embedded(embedder, track)
+    ]
+
+    if len(unembedded) >= k:
+        return await get_info_filtered(unembedded[:k])
+
+    already_downloading = [
+        file.name.split("-")[0]
+        for file in DOWNLOAD_DONE_LOC.glob(f"**/*")
+        if file.is_file() and embedder not in file.name
+    ]
+
+    unembedded += [
+        track for track in already_downloading if not await already_embedded(embedder, track)
+    ]
+
+    if len(unembedded) == k:
+        return await get_info_filtered(unembedded[:k])
+
+    unembedded += [track.spotify_ids[0] for track in await get_unembedded(k - len(unembedded))]
+
+    return await get_info_filtered(unembedded[:k])
 
 
 # For reference count/garbage collection
@@ -76,30 +105,6 @@ def _fire_and_forget(coro) -> asyncio.Task:
     background_tasks.add(task)
     task.add_done_callback(background_tasks.discard)
     return task
-
-
-async def _artist_spotify_to_musicbrainz(artist: dict) -> dict | None:
-    pass
-
-
-async def _artist_musicbrainz_to_spotify(client: SpotifyApiClient, artist: dict) -> dict | None:
-    """What do you think, man?"""
-
-    if spotify_id := artist["spotify_id"]:
-        return sp_get_artist(client, spotify_id)
-
-    top_tracks = await get_artist_top_track(artist["mbid"], k=3)
-
-    sp_track_match = None
-    for track in top_tracks:
-        matches = search_track(client, track["isrc"], artist["name"], track["album"], track["name"])
-
-        # TODO: Check match confidence (duration_ms at least)
-    else:
-        return None
-
-    # TODO: This can misalign when multiple artists on album and in different order
-    return sp_get_artist(sp_track_match["spotify_id"])
 
 
 # TODO: This isn't thread-safe, does it have to be?
@@ -120,11 +125,11 @@ async def _expand_queue():
         # Get unprocessed artists
 
         # If none: listenbrainz similar artists
-        artist_mbid = pick_artist_to_expand()
+        artist_mbid = await pick_artist_to_expand()
 
         similar = [
             sim_art | await mb_get_artist(sim_art["mbid"])
-            for sim_art in get_similar_artists(artist_mbid)
+            for sim_art in await get_similar_artists(artist_mbid)
         ]
 
         similar_spotify = [
@@ -145,18 +150,16 @@ async def _nudge_downloader(embedder: str):
     if not n_to_download:
         return
 
-    tracks = _get_tracks_to_download(embedder, n_to_download)
+    tracks = await _get_tracks_to_download(embedder, n_to_download)
 
     if not tracks:
         await _expand_queue()
 
-    [
-        _fire_and_forget(download(embedder, spotify_id, track_info))
-        for spotify_id, track_info in tracks
-    ]
+    for track_info in tracks:
+        _fire_and_forget(download(embedder, track_info["spotify_id"], track_info))
 
 
-async def _listen_loop():
+async def listen_loop():
     """Polls playback state and infers + pushes listen chunks, along with any new songs"""
     pass
 
@@ -167,7 +170,7 @@ async def scrape_loop():
     If all done, expands the queue.
     """
 
-    tracks = get_unprocessed_tracks()
+    tracks = await get_unprocessed_tracks()
 
     for track in tracks:
         pass
@@ -189,12 +192,10 @@ async def embed_loop(embedder: str, embed_func: Callable):
         while not track_file:
             await asyncio.sleep(5)
             track_file = get_track_to_embed(embedder)
-            # get_song_to_download(embedder)
 
         embeddings = embed_func(track_file, spotify_id)
 
-        # Push to db
-        push_embeddings(embeddings)
+        await push_embeddings(embeddings)
 
         track_file.unlink()
         await _nudge_downloader(embedder)
@@ -203,16 +204,16 @@ async def embed_loop(embedder: str, embed_func: Callable):
 HISTORY_TIMESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S%z"
 
 
-def load_history(dir_path: Path):
+async def load_history(dir_path: Path):
     """Add listens and (new) songs from history to DB."""
 
     assert dir_path.exists() and dir_path.is_dir(), f"Couldn't find directory at '{dir_path}'"
 
     for file in dir_path.glob("*.json"):
-        with open(filepath, "r") as f:
+        with open(file, "r") as f:
             listens = [
                 {
-                    "listened_at": strptime(l["ts"], HISTORY_TIMESTAMP_FORMAT),
+                    "listened_at": datetime.strptime(l["ts"], HISTORY_TIMESTAMP_FORMAT),
                     "id": l["spotify_track_uri"].split(":")[-1],
                     "ms_played": l["ms_played"],
                     "reason_start": l["reason_start"],
@@ -223,11 +224,23 @@ def load_history(dir_path: Path):
                 for l in json.load(f)
             ]
 
-            tracks = {l["id"] for l in listens}
+        tracks = {l["id"] for l in listens}
 
-        # Get all objects whose ID not yet in DB
-        new_tracks = filter_unknown_tracks(tracks)
+        new_tracks = [
+            Track(status="pending", spotify_ids=TrackSpotifyID_ORM(spotify_id=track_id))
+            for track_id in await filter_unknown_tracks(tracks)
+        ]
 
-        # Add new tracks to DB with processed=False
+        asyncio.gather(*map(push_track, new_tracks))
 
-        #
+        # TODO: Construct and push listens
+
+
+async def start():
+    setup(log_dir="./logs/collecter/")
+
+    sp_client = get_client(get_secret("spotify/client/id"), get_secret("spotify/client/secret"))
+
+
+if __name__ == "__main__":
+    asyncio.run(start())

@@ -17,6 +17,9 @@ Requires-Dist: pytest>=8.4.1
 Requires-Dist: psycopg[binary]>=3.2.9
 Requires-Dist: alembic>=1.16.5
 Requires-Dist: sopsy>=1.3.0
+Requires-Dist: spotdl>=4.6.0
+Requires-Dist: loguru>=0.8.0
+Requires-Dist: dotenv>=0.9.9
 Provides-Extra: db
 Requires-Dist: asyncpg>=0.30.0; extra == "db"
 Requires-Dist: psycopg2-binary>=2.9.10; extra == "db"
@@ -35,6 +38,7 @@ Provides-Extra: frontend
 Requires-Dist: marimo>=0.13.15; extra == "frontend"
 Requires-Dist: matplotlib>=3.10.3; extra == "frontend"
 Requires-Dist: seaborn>=0.13.2; extra == "frontend"
+Requires-Dist: plotly>=6.1.2; extra == "frontend"
 
 # Suggest: An Embedding and RL-Based Music Recommendation System
 

@@ -38,8 +38,6 @@ def _classify(exc: Exception) -> tuple[str, float] | str:
 
 
 # retry = partial(with_retry, _classify)
-
-
 SCOPES = [
     "user-library-read",
     "playlist-read-private",
@@ -48,14 +46,19 @@ SCOPES = [
     "user-read-playback-state",
 ]
 REDIRECT_URL = "http://127.0.0.1:8888/callback"
-auth_flow = AuthorizationCodeFlow(
-    application_id=get_secret("spotify/client/id"),
-    application_secret=get_secret("spotify/client/secret"),
-    scopes=SCOPES,
-    redirect_url=REDIRECT_URL,
-)
 
-api_client = SpotifyApiClient(auth_flow)
+
+def get_client(application_id: str, application_secret: str) -> SpotifyApiClient:
+    # This isn't a singleton so we can have multiple clients.
+
+    auth_flow = AuthorizationCodeFlow(
+        application_id=application_id,
+        application_secret=application_secret,
+        scopes=SCOPES,
+        redirect_url=REDIRECT_URL,
+    )
+
+    return SpotifyApiClient(auth_flow)
 
 
 def track_template(track: dict) -> dict:
@@ -124,19 +127,32 @@ async def get_playlist_tracks(
 
 
 async def get_user_playlists(client: SpotifyApiClient) -> AsyncIterator[SpotifyPlaylistID]:
-    playlists = _get_paginated_results(partial(client.playlists.current_get_all))
+    pages = _get_paginated_results(partial(client.playlists.current_get_all))
 
-    return (pl["id"] async for page in playlists for pl in page)
+    return (pl["id"] async for page in pages for pl in page)
 
 
 async def get_album_tracks(
     client: SpotifyApiClient, id: SpotifyAlbumID, skip_tracks: list[SpotifyTrackID] = ()
 ) -> list[dict]:
-    tracks = _get_paginated_results(
+    pages = _get_paginated_results(
         partial(client.albums.get_tracks, album_id=id),
     )
 
-    return [track_template(t) async for page in tracks for t in page if t["id"] not in skip_tracks]
+    return [track_template(t) async for page in pages for t in page if t["id"] not in skip_tracks]
+
+
+async def get_artist_albums(
+    client: SpotifyApiClient,
+    id: SpotifyArtistID,
+    skip_albums: list[str] = (),
+) -> AsyncIterator[str]:
+    pages = _get_paginated_results(
+        partial(client.artists.get_album_list, artist_id=id, include_groups="album"),
+        limit=10,
+    )
+
+    return (album async for page in pages for album in page if album not in skip_albums)
 
 
 async def get_artist_tracks(
@@ -144,20 +160,13 @@ async def get_artist_tracks(
     id: SpotifyArtistID,
     skip_albums: list[str] = (),
     skip_tracks: list[SpotifyTrackID] = (),
-) -> AsyncIterator[str]:
-    albums = _get_paginated_results(
-        partial(client.artists.get_album_list, artist_id=id, include_groups="album"),
-        limit=10,
-    )
-
-    # TODO: Deal with remasters and other effectively duplicates
+) -> AsyncIterator[dict]:
 
     return (
-        t
-        async for page in albums
-        for a in page
-        if a["id"] not in skip_albums
-        for t in get_album_tracks(client, a["id"], skip_tracks)
+        track
+        async for page in await get_artist_albums(client, id, skip_albums)
+        for album in page
+        for track in await get_album_tracks(client, album["id"], skip_tracks)
     )
 
 
@@ -205,8 +214,10 @@ async def search_track(
     artist_name: str | None = None,
     album_name: str | None = None,
     track_name: str | None = None,
-    limit: int = 5,
-) -> list[dict] | None:
+    k: int = 5,
+) -> list[dict]:
+    """Returns top k matches"""
+
     query = (
         ""
         + (f" isrc:{isrc} " if isrc else "")
@@ -215,7 +226,7 @@ async def search_track(
         + (f" track:{track_name} " if track_name else "")
     )
 
-    matches = await client.search.start(query_type=["track"], query=query, limit=limit)
+    matches = await client.search.start(query_type=["track"], query=query, limit=k)
 
     return [track_template(track) for track in matches]
 

@@ -1,12 +1,16 @@
 from collecter.types import SpotifyAlbumID, SpotifyArtistID, SpotifyTrackID
-from models import Album, Artist, Listen, Track
+from models import Album, Artist, Embedding, Listen, Track
 
 
-def get_track_info(spotify_id: SpotifyTrackID):
+async def get_track_info(spotify_id: SpotifyTrackID) -> Track:
     pass
 
 
-def push_track(track: Track):
+async def already_embedded(embedder: str, spotify_ids: SpotifyTrackID) -> bool:
+    pass
+
+
+async def push_track(track: Track):
     # TODO: Handle duplicates
     # Spotify ID already known: skip.
     # ISRC matches: add it as another ID for that song.
@@ -16,46 +20,46 @@ def push_track(track: Track):
     pass
 
 
-def push_artist(artist: Artist):
+async def push_artist(artist: Artist):
     pass
 
 
-def push_artist_similarity():
+async def push_artist_similarity():
     pass
 
 
-def push_album(album: Album):
+async def push_album(album: Album):
     pass
 
 
-def pick_artist_to_expand() -> Artist:
+async def pick_artist_to_expand() -> Artist:
     # NOTE: As soon as this func becomes more than just DB querying, try to find a better home for it
     pass
 
 
-def get_unprocessed_tracks(k: int = 10) -> list[Track]:
+async def get_unprocessed_tracks(k: int = 10) -> list[Track]:
     pass
 
 
-def get_unprocessed_artists(k: int = 3) -> list[Artist]:
+async def get_unprocessed_artists(k: int = 3) -> list[Artist]:
     pass  # artist ID + already processed albums + already processed tracks from not-fully-processed albums
 
 
-def push_listen(listen: Listen):
+async def push_listen(listen: Listen):
     pass
 
 
-def push_embeddings():
+async def push_embeddings(emb: Embedding):
     pass
 
 
-def get_unembedded() -> list[Track]:
+async def get_unembedded(k: int) -> list[Track]:
     pass
 
 
-def filter_unknown_tracks(ids: list[SpotifyTrackID]) -> list[SpotifyTrackID]:
+async def filter_unknown_tracks(ids: list[SpotifyTrackID]) -> list[SpotifyTrackID]:
     pass
 
 
-def push_downloading_error(id: SpotifyTrackID):
+async def push_downloading_error(id: SpotifyTrackID):
     pass

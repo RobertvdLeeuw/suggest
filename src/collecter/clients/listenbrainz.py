@@ -122,7 +122,7 @@ async def get_similar_artists(mbid: str, algorithm: str = SIMILAR_ARTISTS_ALGORI
 
 
 @retry()
-async def get_artist_top_track(mbid: str, k: int = 3) -> dict | None:
+async def get_artist_top_tracks(mbid: str, k: int = 3) -> list[dict] | None:
     response = await _get_client().get(f"{API_URL}/1/popularity/top-recordings-for-artist/{mbid}")
     response.raise_for_status()
 
