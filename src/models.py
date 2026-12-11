@@ -58,7 +58,7 @@ class Album(Base):
 
 
 class Track(Base):
-    __tablename__ = "track"
+    __tablename__ = "tracks"
     __table_args__ = (
         CheckConstraint(
             "status = 'pending' OR (album_id IS NOT NULL AND name IS NOT NULL"
@@ -81,11 +81,11 @@ class Track(Base):
     download_tries: Mapped[int] = mapped_column(server_default=text("0"))
 
     artists: Mapped[list["Artist"]] = relationship(
-        secondary="artist_songs", back_populates="songs", lazy="selectin"
+        secondary="artist_tracks", back_populates="tracks", lazy="selectin"
     )
 
     spotify_ids: Mapped[list["TrackSpotifyID"]] = relationship(
-        back_populates="song", lazy="selectin"
+        back_populates="tracks", lazy="selectin"
     )
 
     @property

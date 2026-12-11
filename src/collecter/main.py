@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Callable
 
 from async_spotify import SpotifyApiClient
+from async_spotify.spotify_errors import SpotifyAPIError
 from loguru import logger as base_logger
 
 from collecter.clients import spotify
@@ -16,7 +17,12 @@ from collecter.clients.downloader import (
     download,
     get_track_to_embed,
 )
+from collecter.clients.listenbrainz import get_similar_artists
+from collecter.clients.musicbrainz import get_artist as mb_get_artist
+from collecter.clients.musicbrainz import get_track as mb_get_track
 from collecter.clients.spotify import get_client
+from collecter.clients.spotify import get_track as sp_get_track
+from collecter.convert import artist_mb_to_sp, artist_sp_to_mb, track_sp_to_mb
 from collecter.db_queries import (
     already_embedded,
     filter_unknown_tracks,
@@ -111,7 +117,7 @@ def _fire_and_forget(coro) -> asyncio.Task:
 _QUEUE_LOCK = asyncio.Lock()
 
 
-async def _expand_queue():
+async def _expand_queue(client: SpotifyApiClient):
     """
     Tries to find more songs of known artists.
     If none, finds new artists via listenbrainz.
@@ -133,12 +139,12 @@ async def _expand_queue():
         ]
 
         similar_spotify = [
-            await _artist_musicbrainz_to_spotify(sim_art["mbid"], sim_art["spotify_id"])
+            await artist_mb_to_sp(client, sim_art["mbid"], sim_art["spotify_id"])
             for sim_art in similar
         ]
 
 
-async def _nudge_downloader(embedder: str):
+async def _nudge_downloader(client: SpotifyApiClient, embedder: str):
     """Sends out as many requests to the downloader as needed to fill capacity."""
 
     n_to_download = (
@@ -153,30 +159,44 @@ async def _nudge_downloader(embedder: str):
     tracks = await _get_tracks_to_download(embedder, n_to_download)
 
     if not tracks:
-        await _expand_queue()
+        if not await get_unprocessed_tracks(k=3):
+            _fire_and_forget(_expand_queue(client))
 
     for track_info in tracks:
         _fire_and_forget(download(embedder, track_info["spotify_id"], track_info))
 
 
-async def listen_loop():
+async def listen_loop(interval_s: float = 3):
     """Polls playback state and infers + pushes listen chunks, along with any new songs"""
     pass
 
 
-async def scrape_loop():
+async def process_loop(client: SpotifyApiClient):
     """
     Fetches unprocessed songs and processes them.
     If all done, expands the queue.
     """
 
-    tracks = await get_unprocessed_tracks()
+    async def process(track: Track) -> Track | None:
+        if not (sp_info := await sp_get_track(client, track.spotify_ids[0])):
+            return None
 
-    for track in tracks:
-        pass
+        mb_match = await track_sp_to_mb(sp_info)
 
-    # Get k unprocessed songs
-    # Process them
+        if not mb_match:
+            mb_artist = await artist_sp_to_mb()
+
+        if not mb_match:
+            pass  # Don't error,
+
+    tracks = await get_unprocessed_tracks(k=5)
+
+    if not tracks:
+        _fire_and_forget(_expand_queue(client))
+        asyncio.sleep(15)
+
+    asyncio.gather(*map(process, tracks))
+
     # TODO: If stub turns out to be duplicate, merge into existing
 
 

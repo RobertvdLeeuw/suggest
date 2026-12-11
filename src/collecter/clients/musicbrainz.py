@@ -97,25 +97,13 @@ async def _get_paginated_results(func: Callable, offset=0, limit=50):
         offset += limit
 
 
-    limit: int = 5,
-) -> list[dict]:
-    query = (
-        ""
-        + (f" isrc:{isrc} " if isrc else "")
-        + (f" artist:{artist_name} " if artist_name else "")
-        + (f" album:{album_name} " if album_name else "")
-        + (f" track:{track_name} " if track_name else "")
-    )
-
-
-
 async def search_track(
     isrc: str | None = None,
     artist_name: str | None = None,
     album_name: str | None = None,
     track_name: str | None = None,
-    k: int = 3
-    ) -> list[dict] | None:
+    k: int = 3,
+) -> list[dict] | None:
     """Returns top k matches"""
 
     if isrc:
@@ -159,6 +147,12 @@ async def get_artist(mbid: str) -> dict:
     )
 
     return artist_template(artist.model_dump())
+
+
+async def get_track(mbid: str) -> dict:
+    track = await _get_client().lookup_typed("recording", includes=["tags", "genres", "url-rels"])
+
+    return track_template(track.model_dump())
 
 
 async def main():
